@@ -1261,7 +1261,7 @@ do
 		if root then
 			__state.rangeDisc.Size = Vector3.new(0.12, __state.attackRange * 2, __state.attackRange * 2)
 			__state.rangeDisc.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.8, 0)) * CFrame.Angles(0, 0, math.rad(90))
-			__state.rangeDisc.Transparency = 0.88
+			__state.rangeDisc.Transparency = __state.autoAttackEnabled and 0.88 or 1
 		else
 			__state.rangeDisc.Transparency = 1
 		end
