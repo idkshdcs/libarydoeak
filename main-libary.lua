@@ -611,7 +611,13 @@ __state.painters = {} -- every closure that applies theme, language and state
 local function painter(fn) table.insert(__state.painters, fn) end
 local function colors() return __state.THEMES[__state.themeName] end
 local function muted() return colors().text:Lerp(colors().card, 0.38) end
-local function T(key) return __state.TEXT[__state.lang][key] end
+local function T(key)
+	local language = __state.TEXT[__state.lang] or __state.TEXT.en
+	local value = language[key]
+	if value == nil then value = __state.TEXT.en[key] end
+	if value == nil then return tostring(key) end
+	return value
+end
 
 local function make(class, parent, props)
 	local obj = Instance.new(class)
@@ -1043,7 +1049,7 @@ do
 	local about = label(holder, 14, 72, __state.ROW - 28, 28, 11, false, true)
 	painter(function()
 		local level = currentLevel()
-		about.Text = (level and T("info")[level] or T("customMix")) .. "\n" .. T(__state.statusKind) .. __state.statusValue
+		about.Text = tostring(level and T("info")[level] or T("customMix")) .. "\n" .. tostring(T(__state.statusKind)) .. tostring(__state.statusValue or "")
 	end)
 end
 __state.perf = section(__state.boost, "secPerf")
