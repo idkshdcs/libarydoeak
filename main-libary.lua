@@ -92,9 +92,9 @@ __state.TEXT = {
 		secQuick = "Quick pick", secLight = "Sky and lighting", secFx = "Effects and motion",
 		secWorld = "Map detail", secPlayers = "Other players", secCross = "Crosshair", secInfo = "Match tools",
 		secMove = "Movement", secView = "Your view", secLook = "Appearance", secHelp = "Help",
-		fpsNow = { "Current FPS", "Updates twice a second" }, cap = { "FPS cap" },
-		auto = { "Auto boost", "Raises the mode when FPS stays low" },
-		black = { "Black screen (AFK)", "Stops 3D drawing while you're away" },
+		fpsNow = { "Current FPS", "Updates twice a second" }, __state.cap = { "FPS cap" },
+		__state.auto = { "Auto boost", "Raises the mode when FPS stays low" },
+		__state.black = { "Black screen (AFK)", "Stops 3D drawing while you're away" },
 		rescan = { "Scan again", "Use a skill first, then scan" }, hideAll = { "Hide every effect", "Hides all effects in the list" },
 		showAll = { "Show hidden effects", "Brings hidden effects back" },
 		delete = { "Delete effects", "Permanent until you rejoin" }, none = { "No effects yet", "Use a skill, then scan again" },
@@ -107,12 +107,12 @@ __state.TEXT = {
 		quality = { "Lowest quality", "Asks Roblox for minimum detail" }, accessories = { "No accessories", "Hides others' accessories" },
 		players = { "Hide players", "Makes other characters invisible" },
 		__state.ring = { "Show crosshair", "A screen marker only, it does not aim" }, __state.shape = { "Shape", "Tap to change" },
-		tint = { "Color", "Tap to change" }, ringSize = { "Crosshair size" }, thick = { "Line thickness" },
-		spin = { "Spin", "Rotates the Cyber shape" }, __state.hud = { "FPS and ping panel", "Shows your own numbers" },
+		__state.tint = { "Color", "Tap to change" }, __state.ringSize = { "Crosshair size" }, __state.thick = { "Line thickness" },
+		__state.spin = { "Spin", "Rotates the Cyber shape" }, __state.hud = { "FPS and ping panel", "Shows your own numbers" },
 		pvpFast = { "Fast mode for PvP", "Highest speed mode, stays on" },
 		speed = { "Custom speed", "Some games reset or block this" }, speedValue = { "Speed" },
 		jump = { "Custom jump", "Some games reset or block this" }, jumpValue = { "Jump power" },
-		noclip = { "No-clip", "Walk through walls" }, __state.bright = { "Brightness" }, glow = { "Light radius around you" },
+		noclip = { "No-clip", "Walk through walls" }, __state.bright = { "Brightness" }, __state.glow = { "Light radius around you" },
 		theme = { "Theme", "Tap to change colors" }, language = { "Language", "English or Vietnamese" },
 		size = { "Menu size" }, key = { "Hide key", "Hides or shows the menu" }, icon = { "Icon", "Paste an asset id" },
 		report = { "Bug report", "Copies errors and executor info" }, reset = { "Reset settings", "Locked modes stay on" },
@@ -149,9 +149,9 @@ __state.TEXT = {
 		secQuick = "Chọn nhanh", secLight = "Bầu trời và ánh sáng", secFx = "Hiệu ứng và chuyển động",
 		secWorld = "Chi tiết bản đồ", secPlayers = "Người chơi khác", secCross = "Tâm ngắm", secInfo = "Khi thi đấu",
 		secMove = "Di chuyển", secView = "Góc nhìn của bạn", secLook = "Giao diện", secHelp = "Trợ giúp",
-		fpsNow = { "FPS hiện tại", "Cập nhật hai lần mỗi giây" }, cap = { "Giới hạn FPS" },
-		auto = { "Tự tăng tốc", "Tăng mức khi FPS thấp lâu" },
-		black = { "Màn hình đen (AFK)", "Ngừng vẽ 3D khi bạn vắng mặt" },
+		fpsNow = { "FPS hiện tại", "Cập nhật hai lần mỗi giây" }, __state.cap = { "Giới hạn FPS" },
+		__state.auto = { "Tự tăng tốc", "Tăng mức khi FPS thấp lâu" },
+		__state.black = { "Màn hình đen (AFK)", "Ngừng vẽ 3D khi bạn vắng mặt" },
 		rescan = { "Quét lại", "Dùng chiêu trước rồi quét" }, hideAll = { "Ẩn mọi hiệu ứng", "Ẩn tất cả trong danh sách" },
 		showAll = { "Hiện hiệu ứng đã ẩn", "Đưa hiệu ứng trở lại" },
 		delete = { "Xóa hiệu ứng", "Mất đến khi vào lại" }, none = { "Chưa có hiệu ứng", "Dùng chiêu rồi quét lại" },
@@ -164,12 +164,12 @@ __state.TEXT = {
 		quality = { "Đồ họa thấp nhất", "Yêu cầu Roblox giảm chi tiết" }, accessories = { "Tắt phụ kiện", "Ẩn phụ kiện người khác" },
 		players = { "Ẩn người chơi", "Làm nhân vật khác vô hình" },
 		__state.ring = { "Hiện tâm ngắm", "Chỉ là dấu trên màn hình, không tự ngắm" }, __state.shape = { "Kiểu", "Bấm để đổi" },
-		tint = { "Màu", "Bấm để đổi" }, ringSize = { "Cỡ tâm ngắm" }, thick = { "Độ dày nét" },
-		spin = { "Xoay", "Xoay kiểu Cyber" }, __state.hud = { "Bảng FPS và ping", "Chỉ số của chính bạn" },
+		__state.tint = { "Màu", "Bấm để đổi" }, __state.ringSize = { "Cỡ tâm ngắm" }, __state.thick = { "Độ dày nét" },
+		__state.spin = { "Xoay", "Xoay kiểu Cyber" }, __state.hud = { "Bảng FPS và ping", "Chỉ số của chính bạn" },
 		pvpFast = { "Chế độ nhanh cho PvP", "Mức cao nhất, giữ luôn" },
 		speed = { "Tốc độ tùy chỉnh", "Một số game sẽ chặn" }, speedValue = { "Tốc độ" },
 		jump = { "Lực nhảy tùy chỉnh", "Một số game sẽ chặn" }, jumpValue = { "Lực nhảy" },
-		noclip = { "Xuyên tường", "Đi xuyên qua tường" }, __state.bright = { "Độ sáng" }, glow = { "Bán kính đèn quanh bạn" },
+		noclip = { "Xuyên tường", "Đi xuyên qua tường" }, __state.bright = { "Độ sáng" }, __state.glow = { "Bán kính đèn quanh bạn" },
 		theme = { "Giao diện", "Bấm để đổi màu" }, language = { "Ngôn ngữ", "Tiếng Anh hoặc Việt" },
 		size = { "Cỡ menu" }, key = { "Phím ẩn", "Ẩn hoặc hiện menu" }, icon = { "Biểu tượng", "Dán asset id" },
 		report = { "Báo lỗi", "Chép lỗi và thông tin executor" }, reset = { "Đặt lại cài đặt", "Mức đã khóa vẫn giữ" },
@@ -178,8 +178,8 @@ __state.TEXT = {
 
 ---------------------------------------------------------------- state
 __state.parentGui = nil
-local ok, hui = pcall(function() return gethui() end)
-if ok and typeof(hui) == "Instance" then __state.parentGui = hui
+local ok, __state.hui = pcall(function() return gethui() end)
+if ok and typeof(__state.hui) == "Instance" then __state.parentGui = __state.hui
 else __state.parentGui = __state.LocalPlayer:WaitForChild("PlayerGui") end
 __state.VERSION = 23
 -- Refuse only a copy of this version that finished loading. Older or half-loaded
@@ -203,13 +203,13 @@ for _, name in ipairs({ "CuteBoostUI", "CuteBoostRing" }) do
 	end
 end
 
-local __state.themeName, lang, userScale, keyName = "Cyborg", "en", 1, "RightShift"
-local __state.ringOn, ringSize, iconId, auto = false, 200, __state.ICON_ID, false
-local __state.flags, hiddenNames, foundNames, foundCount = {}, {}, {}, 0
-local __state.saved, detached, skies = {}, {}, {}
-local __state.animators, frozen = {}, {}
-local __state.grayEffect, blankSky, originalQuality
-local __state.alive, black, generation = true, false, 0
+__state.themeName, __state.lang, __state.userScale, __state.keyName = "Cyborg", "en", 1, "RightShift"
+__state.ringOn, __state.ringSize, __state.iconId, __state.auto = false, 200, __state.ICON_ID, false
+__state.flags, __state.hiddenNames, __state.foundNames, __state.foundCount = {}, {}, {}, 0
+__state.saved, __state.detached, __state.skies = {}, {}, {}
+__state.animators, __state.frozen = {}, {}
+__state.grayEffect, __state.blankSky, __state.originalQuality = nil
+__state.alive, __state.black, __state.generation = true, false, 0
 __state.connections = {}
 
 local function connect(signal, fn)
@@ -235,7 +235,7 @@ local function currentLevel()
 end
 
 local function anyOn()
-	return currentLevel() ~= 0 or next(hiddenNames) ~= nil
+	return currentLevel() ~= 0 or next(__state.hiddenNames) ~= nil
 end
 
 __state.CONFIG = "CuteBoost_v12.json"
@@ -244,36 +244,36 @@ local function saveConfig()
 	if type(writefile) ~= "function" then return end
 	pcall(function()
 		local names = {}
-		for name in pairs(hiddenNames) do table.insert(names, name) end
+		for name in pairs(__state.hiddenNames) do table.insert(names, name) end
 		writefile(__state.CONFIG, __state.HttpService:JSONEncode({
-			theme = __state.themeName, reload = __state.autoReload, tween = __state.tweenSpeed, lang = lang, scale = userScale, key = keyName, auto = auto,
-			hidden = names, __state.ring = __state.ringOn, ringSize = ringSize,
-			icon = iconId > 0 and iconId or nil,
+			theme = __state.themeName, reload = __state.autoReload, tween = __state.tweenSpeed, __state.lang = __state.lang, scale = __state.userScale, key = __state.keyName, __state.auto = __state.auto,
+			hidden = names, __state.ring = __state.ringOn, __state.ringSize = __state.ringSize,
+			icon = __state.iconId > 0 and __state.iconId or nil,
 		}))
 	end)
 end
 local function loadConfig()
 	if type(readfile) ~= "function" then return end
-	local ok2, data = pcall(function() return __state.HttpService:JSONDecode(readfile(__state.CONFIG)) end)
-	if not ok2 or type(data) ~= "table" then return end
+	local ok2, __state.data = pcall(function() return __state.HttpService:JSONDecode(readfile(__state.CONFIG)) end)
+	if not ok2 or type(__state.data) ~= "table" then return end
 	local function number(v, low, high, fallback)
 		if type(v) == "number" and v >= low and v <= high then return v end
 		return fallback
 	end
-	if __state.THEMES[data.theme] then __state.themeName = data.theme end
-	if __state.TEXT[data.lang] then lang = data.lang end
-	userScale = number(data.scale, 0.85, 1.3, 1)
-	__state.tweenSpeed = number(data.tween, 100, 250, 100)
-	__state.autoReload = data.reload ~= false
-	ringSize = number(data.ringSize, 40, 600, 200)
-	iconId = math.floor(number(data.icon, 1, 1e18, __state.ICON_ID))
-	__state.ringOn, auto = data.ring == true, data.auto == true
-	if type(data.key) == "string" and pcall(function() return Enum.KeyCode[data.key] end) then
-		keyName = data.key
+	if __state.THEMES[__state.data.theme] then __state.themeName = __state.data.theme end
+	if __state.TEXT[__state.data.lang] then __state.lang = __state.data.lang end
+	__state.userScale = number(__state.data.scale, 0.85, 1.3, 1)
+	__state.tweenSpeed = number(__state.data.tween, 100, 250, 100)
+	__state.autoReload = __state.data.reload ~= false
+	__state.ringSize = number(__state.data.ringSize, 40, 600, 200)
+	__state.iconId = math.floor(number(__state.data.icon, 1, 1e18, __state.ICON_ID))
+	__state.ringOn, __state.auto = __state.data.ring == true, __state.data.auto == true
+	if type(__state.data.key) == "string" and pcall(function() return Enum.KeyCode[__state.data.key] end) then
+		__state.keyName = __state.data.key
 	end
-	if type(data.hidden) == "table" then
-		for _, name in ipairs(data.hidden) do
-			if type(name) == "string" then hiddenNames[name] = true end
+	if type(__state.data.hidden) == "table" then
+		for _, name in ipairs(__state.data.hidden) do
+			if type(name) == "string" then __state.hiddenNames[name] = true end
 		end
 	end
 end
@@ -290,8 +290,8 @@ local function ownerOf(obj)
 	while node and node ~= workspace do
 		if node:IsA("Accessory") then inAccessory = true end
 		if node:IsA("Model") then
-			local player = __state.Players:GetPlayerFromCharacter(node)
-			if player then return player, inAccessory end
+			local __state.player = __state.Players:GetPlayerFromCharacter(node)
+			if __state.player then return __state.player, inAccessory end
 		end
 		node = node.Parent
 	end
@@ -308,10 +308,10 @@ local function effectKey(obj)
 end
 
 local function noteEffect(obj)
-	if foundCount >= 150 or not (isEffect(obj) or obj:IsA("Explosion")) then return false end
+	if __state.foundCount >= 150 or not (isEffect(obj) or obj:IsA("Explosion")) then return false end
 	local name = effectKey(obj)
-	if foundNames[name] then return false end
-	foundNames[name], foundCount = true, foundCount + 1
+	if __state.foundNames[name] then return false end
+	__state.foundNames[name], __state.foundCount = true, __state.foundCount + 1
 	return true
 end
 
@@ -345,7 +345,7 @@ local function desired(obj)
 	end
 	local effect = isEffect(obj)
 	if effect or obj:IsA("Explosion") then
-		if __state.flags.particles or (next(hiddenNames) and hiddenNames[effectKey(obj)]) then
+		if __state.flags.particles or (next(__state.hiddenNames) and __state.hiddenNames[effectKey(obj)]) then
 			if effect then want.Enabled = false else want.Visible = false end
 		end
 	end
@@ -364,7 +364,7 @@ local function desired(obj)
 			want.Reflectance = 0
 		end
 	end
-	local hides = __state.flags.players or __state.flags.accessories or __state.flags.decor or next(hiddenNames)
+	local hides = __state.flags.players or __state.flags.accessories or __state.flags.decor or next(__state.hiddenNames)
 	if hides and (obj:IsA("BasePart") or obj:IsA("Decal")) then
 		if lookup() then
 			if owner ~= __state.LocalPlayer and (__state.flags.players or (__state.flags.accessories and inAccessory)) then
@@ -373,7 +373,7 @@ local function desired(obj)
 		elseif obj:IsA("BasePart") and not obj:IsA("Terrain") and not obj.CanCollide then
 			-- Non-solid scenery: grass, props and many skill meshes.
 			local holder = obj.Parent
-			if __state.flags.decor or hiddenNames[obj.Name] or (holder and hiddenNames[holder.Name]) then
+			if __state.flags.decor or __state.hiddenNames[obj.Name] or (holder and __state.hiddenNames[holder.Name]) then
 				want.Transparency = 1
 			end
 		end
@@ -399,7 +399,7 @@ local function freeze(animator)
 	pcall(function()
 		for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
 			if track.Speed ~= 0 then
-				frozen[track] = track.Speed
+				__state.frozen[track] = track.Speed
 				track:AdjustSpeed(0)
 			end
 		end
@@ -409,11 +409,11 @@ end
 local function update(obj)
 	if not relevant(obj) then return end
 	if obj:IsA("Sky") then
-		if __state.flags.sky and obj ~= blankSky then detach(obj, skies) end
+		if __state.flags.sky and obj ~= __state.blankSky then detach(obj, __state.skies) end
 		return
 	end
 	if obj:IsA("SurfaceAppearance") then
-		if __state.flags.textures and not ownerOf(obj) then detach(obj, detached) end
+		if __state.flags.textures and not ownerOf(obj) then detach(obj, __state.detached) end
 		return
 	end
 	if obj:IsA("Animator") then
@@ -488,11 +488,11 @@ local function updateGlobals()
 	set(__state.Terrain, "WaterWaveSpeed", 0)
 	set(__state.Terrain, "WaterReflectance", 0)
 	set(__state.Terrain, "WaterTransparency", 1)
-	if not __state.flags.textures then reattach(detached) end
+	if not __state.flags.textures then reattach(__state.detached) end
 	if not __state.flags.animations then
-		for track, speed in pairs(frozen) do
+		for track, speed in pairs(__state.frozen) do
 			pcall(function() track:AdjustSpeed(speed) end)
-			frozen[track] = nil
+			__state.frozen[track] = nil
 		end
 	end
 	pcall(function()
@@ -506,30 +506,30 @@ local function updateGlobals()
 		end
 	end)
 	pcall(function()
-		if __state.flags.sky and not blankSky then
-			blankSky = Instance.new("Sky")
+		if __state.flags.sky and not __state.blankSky then
+			__state.blankSky = Instance.new("Sky")
 			for _, face in ipairs({ "Bk", "Dn", "Ft", "Lf", "Rt", "Up" }) do
-				blankSky["Skybox" .. face] = ""
+				__state.blankSky["Skybox" .. face] = ""
 			end
-			blankSky.CelestialBodiesShown = false
-			blankSky.StarCount = 0
-			blankSky.Parent = __state.Lighting
+			__state.blankSky.CelestialBodiesShown = false
+			__state.blankSky.StarCount = 0
+			__state.blankSky.Parent = __state.Lighting
 		elseif not __state.flags.sky then
-			if blankSky then
-				blankSky:Destroy()
-				blankSky = nil
+			if __state.blankSky then
+				__state.blankSky:Destroy()
+				__state.blankSky = nil
 			end
-			reattach(skies)
+			reattach(__state.skies)
 		end
 	end)
 	pcall(function()
 		local rendering = settings().Rendering
 		if __state.flags.quality then
-			originalQuality = originalQuality or rendering.QualityLevel
+			__state.originalQuality = __state.originalQuality or rendering.QualityLevel
 			rendering.QualityLevel = Enum.QualityLevel.Level01
-		elseif originalQuality then
-			rendering.QualityLevel = originalQuality
-			originalQuality = nil
+		elseif __state.originalQuality then
+			rendering.QualityLevel = __state.originalQuality
+			__state.originalQuality = nil
 		end
 	end)
 end
@@ -541,30 +541,30 @@ local function allObjects()
 end
 
 local function sweep(visit, onDone)
-	generation = generation + 1
-	local mine = generation
+	__state.generation = __state.generation + 1
+	local mine = __state.generation
 	task.spawn(function()
 		updateGlobals()
 		local started = os.clock()
 		for i, obj in ipairs(allObjects()) do
-			if mine ~= generation then return end
+			if mine ~= __state.generation then return end
 			if obj ~= __state.Terrain then visit(obj) end
 			if i % 64 == 0 and os.clock() - started > __state.BUDGET then
 				task.wait()
 				started = os.clock()
 			end
 		end
-		if mine == generation and onDone then onDone() end
+		if mine == __state.generation and onDone then onDone() end
 	end)
 end
 
 __state.listDirty = true
-local __state.queue, head, tail = {}, 1, 0
+__state.queue, __state.head, __state.tail = {}, 1, 0
 __state.watching = false -- true while the Effects tab is open
 local function onAdded(obj)
 	if (__state.watching or anyOn()) and relevant(obj) then
-		tail = tail + 1
-		__state.queue[tail] = obj
+		__state.tail = __state.tail + 1
+		__state.queue[__state.tail] = obj
 	end
 end
 connect(workspace.DescendantAdded, onAdded)
@@ -573,16 +573,16 @@ connect(__state.Lighting.DescendantAdded, onAdded)
 __state.sinceFreeze = 0
 connect(__state.RunService.Heartbeat, function(dt)
 	local started = os.clock()
-	while head <= tail and os.clock() - started <= __state.BUDGET do
-		local obj = __state.queue[head]
-		__state.queue[head] = nil
-		head = head + 1
+	while __state.head <= __state.tail and os.clock() - started <= __state.BUDGET do
+		local obj = __state.queue[__state.head]
+		__state.queue[__state.head] = nil
+		__state.head = __state.head + 1
 		if obj.Parent then
 			if noteEffect(obj) then __state.listDirty = true end
 			if anyOn() then update(obj) end
 		end
 	end
-	if head > tail then head, tail = 1, 0 end
+	if __state.head > __state.tail then __state.head, __state.tail = 1, 0 end
 	__state.sinceFreeze = __state.sinceFreeze + dt
 	if __state.flags.animations and __state.sinceFreeze >= 0.5 then
 		__state.sinceFreeze = 0
@@ -601,15 +601,15 @@ local function screen(name, order)
 	g.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	return g
 end
-local __state.gui, ringGui = screen("CuteBoostUI", 100), screen("CuteBoostRing", 90)
-ringGui.IgnoreGuiInset = true
-pcall(function() ringGui.ScreenInsets = Enum.ScreenInsets.None end) -- true screen center on notched phones
+__state.gui, __state.ringGui = screen("CuteBoostUI", 100), screen("CuteBoostRing", 90)
+__state.ringGui.IgnoreGuiInset = true
+pcall(function() __state.ringGui.ScreenInsets = Enum.ScreenInsets.None end) -- true screen center on notched phones
 
 __state.painters = {} -- every closure that applies theme, language and state
 local function painter(fn) table.insert(__state.painters, fn) end
 local function colors() return __state.THEMES[__state.themeName] end
 local function muted() return colors().text:Lerp(colors().card, 0.38) end
-local function T(key) return __state.TEXT[lang][key] end
+local function T(key) return __state.TEXT[__state.lang][key] end
 
 local function make(class, parent, props)
 	local obj = Instance.new(class)
@@ -661,7 +661,7 @@ local function paint(obj, on)
 end
 
 ---------------------------------------------------------------- icon
-local __state.icons, iconRun, iconLog = {}, 0, {}
+__state.icons, __state.iconRun, __state.iconLog = {}, 0, {}
 local function makeIcon(parent, x, y, size)
 	local image = box("ImageLabel", parent, x, y, size, size)
 	image.BackgroundTransparency = 1
@@ -681,10 +681,10 @@ end
 __state.probe = make("ImageLabel", __state.gui, {
 	Size = UDim2.fromOffset(1, 1), BackgroundTransparency = 1, ImageTransparency = 0.99 })
 local function setIcons()
-	iconRun = iconRun + 1
-	local run, id = iconRun, iconId
+	__state.iconRun = __state.iconRun + 1
+	local run, id = __state.iconRun, __state.iconId
 	showIcon("")
-	iconLog = {}
+	__state.iconLog = {}
 	if id <= 0 then return end
 	local sources = {
 		function()
@@ -705,14 +705,14 @@ local function setIcons()
 				__state.probe.Image = image
 				for _ = 1, 25 do
 					task.wait(0.2)
-					if run ~= iconRun or not __state.alive then return end
+					if run ~= __state.iconRun or not __state.alive then return end
 					if __state.probe.IsLoaded then
 						showIcon(image)
 						return
 					end
 				end
 			end
-			table.insert(iconLog, "source " .. i .. ": " .. (ok2 and "did not load" or tostring(image)))
+			table.insert(__state.iconLog, "source " .. i .. ": " .. (ok2 and "did not load" or tostring(image)))
 		end
 	end)
 end
@@ -752,13 +752,13 @@ __state.SHAPE_ICONS = {
 		{ 10, 15, 18, 8, 0, true, true }, { 6, 15, 4, 4, 0, true } },
 	__state.pvp = { { 10, 10, 13, 13, 0, true, true }, { 10, 2, 2, 5 }, { 10, 18, 2, 5 }, { 2, 10, 5, 2 },
 		{ 18, 10, 5, 2 }, { 10, 10, 3, 3, 0, true } },
-	player = { { 10, 5, 8, 8, 0, true }, { 10, 15, 16, 8, 0, true } },
+	__state.player = { { 10, 5, 8, 8, 0, true }, { 10, 15, 16, 8, 0, true } },
 	server = { { 10, 4, 18, 6, 0, false, true }, { 10, 10, 18, 6, 0, false, true },
 		{ 10, 16, 18, 6, 0, false, true }, { 5, 4, 2, 2 }, { 5, 10, 2, 2 }, { 5, 16, 2, 2 } },
 	settings = { { 10, 4, 18, 2 }, { 10, 10, 18, 2 }, { 10, 16, 18, 2 }, { 13, 4, 5, 5, 0, true },
 		{ 6, 10, 5, 5, 0, true }, { 12, 16, 5, 5, 0, true } },
 }
-local __state.navs, pages = {}, {}
+__state.navs, __state.pages = {}, {}
 __state.page = 1
 for i, id in ipairs(__state.PAGE_IDS) do
 	local nav = button(__state.side, 8, 62 + (i - 1) * 44, 134, 38)
@@ -796,7 +796,7 @@ for i, id in ipairs(__state.PAGE_IDS) do
 		BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4,
 		CanvasSize = UDim2.fromOffset(0, 0), Visible = false,
 	})
-	__state.navs[i], pages[id] = nav, { frame = frame, y = 0, glyph = glyph }
+	__state.navs[i], __state.pages[id] = nav, { frame = frame, y = 0, glyph = glyph }
 end
 
 ---------------------------------------------------------------- components
@@ -804,7 +804,7 @@ __state.ROW = 466
 local function section(p, key)
 	local caption = label(p.frame, 6, p.y, __state.ROW - 12, 18, 11, true, true)
 	painter(function() caption.Text = string.upper(T(key)) end)
-	if string.upper(T(key)) ~= T(key) and lang == "vn" then
+	if string.upper(T(key)) ~= T(key) and __state.lang == "vn" then
 		painter(function() caption.Text = T(key) end)
 	end
 	local card = box("Frame", p.frame, 1, p.y + 22, __state.ROW, 0, 12)
@@ -904,12 +904,12 @@ end
 
 ---------------------------------------------------------------- state and actions
 __state.misc = { noclip = false, speed = false, jump = false, speedValue = 32, jumpValue = 80 }
-local __state.statusKind, statusValue = "ready", ""
-local __state.confirming, deleting, capturing, cap = false, false, false, 0
-local __state.originalCap, effectRows = nil, {}
-local __state.bright, glowRange = 0, 0
-local __state.originalExposure, glow
-local __state.shape, tint, thick, spin, hudOn = 1, 1, 2, true, false
+__state.statusKind, __state.statusValue = "ready", ""
+__state.confirming, __state.deleting, __state.capturing, __state.cap = false, false, false, 0
+__state.originalCap, __state.effectRows = nil, {}
+__state.bright, __state.glowRange = 0, 0
+__state.originalExposure, __state.glow = nil
+__state.shape, __state.tint, __state.thick, __state.spin, __state.hudOn = 1, 1, 2, true, false
 __state.follow = false
 __state.SHAPES = { "Cyber", "Circle", "Cross", "Dot" }
 __state.TINTS = {
@@ -921,7 +921,7 @@ local function refresh()
 	for _, fn in ipairs(__state.painters) do fn() end
 end
 local function setStatus(kind, value)
-	__state.statusKind, statusValue = kind, value or ""
+	__state.statusKind, __state.statusValue = kind, value or ""
 	refresh()
 end
 local function applyFlags()
@@ -935,7 +935,7 @@ local function applyScale()
 	if camera and camera.ViewportSize.Y > 100 then
 		fit = math.min(1, (camera.ViewportSize.Y - 30) / __state.HEIGHT, (camera.ViewportSize.X - 90) / __state.WIDTH)
 	end
-	__state.scaler.Scale = fit * userScale
+	__state.scaler.Scale = fit * __state.userScale
 end
 local function changed()
 	applyScale()
@@ -943,7 +943,7 @@ local function changed()
 	refresh()
 end
 local function raise(n)
-	auto = false
+	__state.auto = false
 	local any = false
 	for _, f in ipairs(__state.FLAGS) do
 		if n >= f[2] and not __state.flags[f[1]] then __state.flags[f[1]], any = true, true end
@@ -964,22 +964,22 @@ end
 local function applyGlow()
 	local character = __state.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if glowRange <= 0 or not root then
-		if glow then glow:Destroy() glow = nil end
+	if __state.glowRange <= 0 or not root then
+		if __state.glow then __state.glow:Destroy() __state.glow = nil end
 		return
 	end
-	if not glow or glow.Parent ~= root then
-		if glow then glow:Destroy() end
-		glow = make("PointLight", root, { Name = "CuteBoostGlow", Brightness = 2 })
+	if not __state.glow or __state.glow.Parent ~= root then
+		if __state.glow then __state.glow:Destroy() end
+		__state.glow = make("PointLight", root, { Name = "CuteBoostGlow", Brightness = 2 })
 	end
-	glow.Range = glowRange
+	__state.glow.Range = __state.glowRange
 end
 connect(__state.LocalPlayer.CharacterAdded, function()
 	task.delay(1, function() if __state.alive then applyGlow() end end)
 end)
 
 -- crosshair and own FPS/ping panel
-__state.ring = make("Frame", ringGui, {
+__state.ring = make("Frame", __state.ringGui, {
 	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 	BackgroundTransparency = 1, Visible = false,
 })
@@ -994,26 +994,26 @@ __state.ticks = { bar(0.5, 0), bar(0.5, 1), bar(0, 0.5), bar(1, 0.5) }
 __state.dot = bar(0.5, 0.5)
 corner(__state.dot)
 round(__state.dot)
-__state.hud = box("TextLabel", ringGui, 0, 70, 178, 30)
+__state.hud = box("TextLabel", __state.ringGui, 0, 70, 178, 30)
 __state.hud.Position, __state.hud.Visible, __state.hud.Text = UDim2.new(1, -190, 0, 70), false, ""
 __state.hud.Font, __state.hud.TextSize = Enum.Font.Code, 14
 __state.hud.BackgroundColor3, __state.hud.TextColor3 = Color3.fromRGB(6, 10, 16), Color3.fromRGB(0, 229, 255)
 local function drawRing()
-	local name, color = __state.SHAPES[__state.shape], __state.TINTS[tint][2]
-	__state.ring.Visible, __state.ring.Size = __state.ringOn, UDim2.fromOffset(ringSize, ringSize)
-	__state.ringStroke.Color, __state.ringStroke.Thickness = color, thick
+	local name, color = __state.SHAPES[__state.shape], __state.TINTS[__state.tint][2]
+	__state.ring.Visible, __state.ring.Size = __state.ringOn, UDim2.fromOffset(__state.ringSize, __state.ringSize)
+	__state.ringStroke.Color, __state.ringStroke.Thickness = color, __state.thick
 	__state.ringStroke.Enabled = name == "Cyber" or name == "Circle"
 	for i, tick in ipairs(__state.ticks) do
 		tick.Visible = name == "Cyber" or name == "Cross"
-		local length = math.max(8, ringSize * (name == "Cross" and 0.35 or 0.12))
-		tick.Size = i <= 2 and UDim2.fromOffset(thick + 1, length) or UDim2.fromOffset(length, thick + 1)
+		local length = math.max(8, __state.ringSize * (name == "Cross" and 0.35 or 0.12))
+		tick.Size = i <= 2 and UDim2.fromOffset(__state.thick + 1, length) or UDim2.fromOffset(length, __state.thick + 1)
 		tick.BackgroundColor3 = color
 	end
 	__state.dot.Visible = name == "Cyber" or name == "Dot"
-	__state.dot.Size = UDim2.fromOffset(thick * 2 + 2, thick * 2 + 2)
+	__state.dot.Size = UDim2.fromOffset(__state.thick * 2 + 2, __state.thick * 2 + 2)
 	__state.dot.BackgroundColor3 = color
-	if not (spin and name == "Cyber") then __state.ring.Rotation = 0 end
-	__state.hud.Visible = hudOn
+	if not (__state.spin and name == "Cyber") then __state.ring.Rotation = 0 end
+	__state.hud.Visible = __state.hudOn
 end
 painter(drawRing)
 connect(__state.RunService.RenderStepped, function(dt)
@@ -1021,11 +1021,11 @@ connect(__state.RunService.RenderStepped, function(dt)
 		local mouse = __state.UserInputService:GetMouseLocation()
 		__state.ring.Position = UDim2.fromOffset(mouse.X, mouse.Y)
 	end
-	if __state.ringOn and spin and __state.shape == 1 then __state.ring.Rotation = (__state.ring.Rotation + dt * 60) % 360 end
+	if __state.ringOn and __state.spin and __state.shape == 1 then __state.ring.Rotation = (__state.ring.Rotation + dt * 60) % 360 end
 end)
 
 ---------------------------------------------------------------- Boost page
-__state.boost = pages.boost
+__state.boost = __state.pages.boost
 __state.modeSection = section(__state.boost, "secMode")
 do
 	local holder = row(__state.modeSection, 108)
@@ -1053,26 +1053,26 @@ do
 end
 local function setCap(value)
 	if type(setfpscap) ~= "function" then
-		__state.statusKind, statusValue = "unsupported", ""
+		__state.statusKind, __state.statusValue = "unsupported", ""
 		return
 	end
 	if __state.originalCap == nil then
 		local ok2, current = pcall(function() return getfpscap() end)
 		__state.originalCap = ok2 and current or 60
 	end
-	cap = value
-	pcall(setfpscap, cap == 0 and __state.originalCap or cap)
+	__state.cap = value
+	pcall(setfpscap, __state.cap == 0 and __state.originalCap or __state.cap)
 end
-slider(__state.perf, "cap", 0, 240, 15, function() return cap end, setCap,
+slider(__state.perf, "cap", 0, 240, 15, function() return __state.cap end, setCap,
 	function(v) return v == 0 and T("offword") or tostring(v) end)
 __state.lowSamples = 0
-switch(__state.perf, "auto", function() return auto end, function()
-	auto, __state.lowSamples = not auto, 0
+switch(__state.perf, "auto", function() return __state.auto end, function()
+	__state.auto, __state.lowSamples = not __state.auto, 0
 	changed()
 end)
-switch(__state.perf, "black", function() return black end, function()
-	if pcall(function() __state.RunService:Set3dRenderingEnabled(black) end) then
-		black = not black
+switch(__state.perf, "black", function() return __state.black end, function()
+	if pcall(function() __state.RunService:Set3dRenderingEnabled(__state.black) end) then
+		__state.black = not __state.black
 		refresh()
 	else
 		setStatus("unsupported")
@@ -1080,24 +1080,24 @@ switch(__state.perf, "black", function() return black end, function()
 end)
 
 ---------------------------------------------------------------- Effects page
-__state.effects = pages.effects
+__state.effects = __state.pages.effects
 __state.tools = section(__state.effects, "secTools")
-local __state.listSection, rebuildList
+__state.listSection, __state.rebuildList = nil
 action(__state.tools, "rescan", function() return T("scanBtn") end, function()
-	foundNames, foundCount = {}, 0
+	__state.foundNames, __state.foundCount = {}, 0
 	for _, obj in ipairs(workspace:GetDescendants()) do noteEffect(obj) end
-	rebuildList()
+	__state.rebuildList()
 end)
 action(__state.tools, "hideAll", function() return T("hideAllBtn") end, function()
-	for name in pairs(foundNames) do hiddenNames[name] = true end
+	for name in pairs(__state.foundNames) do __state.hiddenNames[name] = true end
 	applyFlags()
 end)
 action(__state.tools, "showAll", function() return T("showAllBtn") end, function()
-	hiddenNames = {}
+	__state.hiddenNames = {}
 	applyFlags()
 end)
 action(__state.tools, "delete", function() return __state.confirming and T("confirm") or T("deleteBtn") end, function()
-	if deleting then return end
+	if __state.deleting then return end
 	if not __state.confirming then
 		__state.confirming = true
 		refresh()
@@ -1109,7 +1109,7 @@ action(__state.tools, "delete", function() return __state.confirming and T("conf
 		end)
 		return
 	end
-	__state.confirming, deleting = false, true
+	__state.confirming, __state.deleting = false, true
 	setStatus("working")
 	local count = 0
 	sweep(function(obj)
@@ -1123,24 +1123,24 @@ action(__state.tools, "delete", function() return __state.confirming and T("conf
 			count = count + 1
 		end
 	end, function()
-		deleting = false
+		__state.deleting = false
 		setStatus("deleted", tostring(count))
 	end)
 end)
 __state.listSection = section(__state.effects, "secFound")
 __state.empty = titled(__state.listSection, "none", 0)
 
-rebuildList = function()
+__state.rebuildList = function()
 	__state.listDirty = false
-	for name in pairs(hiddenNames) do
-		if not foundNames[name] then foundNames[name], foundCount = true, foundCount + 1 end
+	for name in pairs(__state.hiddenNames) do
+		if not __state.foundNames[name] then __state.foundNames[name], __state.foundCount = true, __state.foundCount + 1 end
 	end
 	local names = {}
-	for name in pairs(foundNames) do table.insert(names, name) end
+	for name in pairs(__state.foundNames) do table.insert(names, name) end
 	table.sort(names)
-	for _, entry in pairs(effectRows) do entry.holder.Visible = false end
+	for _, entry in pairs(__state.effectRows) do entry.holder.Visible = false end
 	for i, name in ipairs(names) do
-		local entry = effectRows[name]
+		local entry = __state.effectRows[name]
 		if not entry then
 			local holder = box("Frame", __state.listSection.card, 0, 0, __state.ROW, 40)
 			holder.BackgroundTransparency = 1
@@ -1148,13 +1148,13 @@ rebuildList = function()
 			text.Text, text.TextColor3 = name, colors().text
 			local control = button(holder, __state.ROW - 106, 6, 92, 28, 8)
 			entry = { holder = holder, control = control }
-			effectRows[name] = entry
+			__state.effectRows[name] = entry
 			painter(function()
-				control.Text = hiddenNames[name] and T("hiddenBtn") or T("hideBtn")
-				paint(control, hiddenNames[name] == true)
+				control.Text = __state.hiddenNames[name] and T("hiddenBtn") or T("hideBtn")
+				paint(control, __state.hiddenNames[name] == true)
 			end)
 			connect(control.Activated, function()
-				hiddenNames[name] = not hiddenNames[name] or nil
+				__state.hiddenNames[name] = not __state.hiddenNames[name] or nil
 				applyFlags()
 			end)
 		end
@@ -1170,7 +1170,7 @@ end
 ---------------------------------------------------------------- Switches page
 local function flagSwitch(sec, key)
 	switch(sec, key, function() return __state.flags[key] end, function()
-		auto = false
+		__state.auto = false
 		if __state.flags[key] then
 			setStatus("locked")
 			return
@@ -1179,9 +1179,9 @@ local function flagSwitch(sec, key)
 		applyFlags()
 	end)
 end
-__state.switches = pages.switches
-local all = section(__state.switches, "secQuick")
-action(all, "selectAll", function() return T("selectAllBtn") end, function() raise(__state.MAXLEVEL) end)
+__state.switches = __state.pages.switches
+__state.all = section(__state.switches, "secQuick")
+action(__state.all, "selectAll", function() return T("selectAllBtn") end, function() raise(__state.MAXLEVEL) end)
 for _, group in ipairs({
 	{ "secLight", { "gray", "sky", "screen", "shadows", "lights" } },
 	{ "secFx", { "particles", "animations" } },
@@ -1193,7 +1193,7 @@ for _, group in ipairs({
 end
 
 ---------------------------------------------------------------- PvP page
-__state.pvp = pages.pvp
+__state.pvp = __state.pages.pvp
 __state.cross = section(__state.pvp, "secCross")
 switch(__state.cross, "ring", function() return __state.ringOn end, function()
 	__state.ringOn = not __state.ringOn
@@ -1208,25 +1208,25 @@ action(__state.cross, "shape", function() return __state.SHAPES[__state.shape] e
 	__state.shape = __state.shape % #__state.SHAPES + 1
 	refresh()
 end)
-action(__state.cross, "tint", function() return __state.TINTS[tint][1] end, function()
-	tint = tint % #__state.TINTS + 1
+action(__state.cross, "tint", function() return __state.TINTS[__state.tint][1] end, function()
+	__state.tint = __state.tint % #__state.TINTS + 1
 	refresh()
 end)
-slider(__state.cross, "ringSize", 40, 600, 10, function() return ringSize end, function(v) ringSize = v drawRing() end)
-slider(__state.cross, "thick", 1, 8, 1, function() return thick end, function(v) thick = v drawRing() end)
-switch(__state.cross, "spin", function() return spin end, function()
-	spin = not spin
+slider(__state.cross, "ringSize", 40, 600, 10, function() return __state.ringSize end, function(v) __state.ringSize = v drawRing() end)
+slider(__state.cross, "thick", 1, 8, 1, function() return __state.thick end, function(v) __state.thick = v drawRing() end)
+switch(__state.cross, "spin", function() return __state.spin end, function()
+	__state.spin = not __state.spin
 	refresh()
 end)
 local info = section(__state.pvp, "secInfo")
-switch(info, "hud", function() return hudOn end, function()
-	hudOn = not hudOn
+switch(info, "hud", function() return __state.hudOn end, function()
+	__state.hudOn = not __state.hudOn
 	refresh()
 end)
 action(info, "pvpFast", function() return T("run") end, function() raise(__state.MAXLEVEL) end)
 
 -- Local attack-range visualizer. This is a client-side indicator, not a server hitbox.
-local __state.attackRange, rangeDisc = 30, nil
+__state.attackRange, __state.rangeDisc = 30, nil
 __state.autoAttackEnabled = false
 __state.rangeSection = section(__state.pvp, "secInfo")
 slider(__state.rangeSection, "attackRange", 10, 100, 5,
@@ -1241,34 +1241,34 @@ do
 	local rangeLabel = label(__state.rangeSection.card, 14, __state.rangeSection.h, __state.ROW - 28, 22, 11, false, true)
 	rangeLabel.Text = "Attack range indicator (visual only)"
 	grow(__state.rangeSection, 24)
-	rangeDisc = Instance.new("Part")
-	rangeDisc.Name = "CuteBoostAttackRange"
-	rangeDisc.Shape = Enum.PartType.Cylinder
-	rangeDisc.Anchored = true
-	rangeDisc.CanCollide = false
-	rangeDisc.CanTouch = false
-	rangeDisc.CanQuery = false
-	rangeDisc.Material = Enum.Material.Neon
-	rangeDisc.Transparency = 0.88
-	rangeDisc.Color = __state.YELLOW
-	rangeDisc.Size = Vector3.new(0.12, __state.attackRange * 2, __state.attackRange * 2)
-	rangeDisc.Parent = workspace
+	__state.rangeDisc = Instance.new("Part")
+	__state.rangeDisc.Name = "CuteBoostAttackRange"
+	__state.rangeDisc.Shape = Enum.PartType.Cylinder
+	__state.rangeDisc.Anchored = true
+	__state.rangeDisc.CanCollide = false
+	__state.rangeDisc.CanTouch = false
+	__state.rangeDisc.CanQuery = false
+	__state.rangeDisc.Material = Enum.Material.Neon
+	__state.rangeDisc.Transparency = 0.88
+	__state.rangeDisc.Color = __state.YELLOW
+	__state.rangeDisc.Size = Vector3.new(0.12, __state.attackRange * 2, __state.attackRange * 2)
+	__state.rangeDisc.Parent = workspace
 	connect(__state.RunService.RenderStepped, function()
 		local character = __state.LocalPlayer.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
 		if root then
-			rangeDisc.Size = Vector3.new(0.12, __state.attackRange * 2, __state.attackRange * 2)
-			rangeDisc.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.8, 0)) * CFrame.Angles(0, 0, math.rad(90))
-			rangeDisc.Transparency = 0.88
+			__state.rangeDisc.Size = Vector3.new(0.12, __state.attackRange * 2, __state.attackRange * 2)
+			__state.rangeDisc.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.8, 0)) * CFrame.Angles(0, 0, math.rad(90))
+			__state.rangeDisc.Transparency = 0.88
 		else
-			rangeDisc.Transparency = 1
+			__state.rangeDisc.Transparency = 1
 		end
 	end)
 end
 
 -- Entity scan: players and NPC models with living Humanoids inside the yellow range.
 -- Uses the equipped Tool's normal activation; game/server weapon rules still apply.
-local __state.autoAimEnabled, autoLockEnabled = false, false
+__state.autoAimEnabled, __state.autoLockEnabled = false, false
 __state.aimLine = Instance.new("Part")
 __state.aimLine.Name = "CuteBoostAimGuide"
 __state.aimLine.Anchored, __state.aimLine.CanCollide, __state.aimLine.CanTouch, __state.aimLine.CanQuery = true, false, false, false
@@ -1321,8 +1321,8 @@ switch(__state.rangeSection, "autoAim", function() return __state.autoAimEnabled
 	if not __state.autoAimEnabled then __state.currentAimTarget = nil end
 	refresh()
 end)
-switch(__state.rangeSection, "autoLock", function() return autoLockEnabled end, function()
-	autoLockEnabled = not autoLockEnabled
+switch(__state.rangeSection, "autoLock", function() return __state.autoLockEnabled end, function()
+	__state.autoLockEnabled = not __state.autoLockEnabled
 	refresh()
 end)
 
@@ -1372,13 +1372,13 @@ do
 		camera = workspace.CurrentCamera or camera
 		if not camera then __state.aimLine.Transparency = 1 return end
 		local targetModel, targetRoot
-		if autoLockEnabled then
+		if __state.autoLockEnabled then
 			targetModel, targetRoot = findNearestTarget(true)
 		elseif __state.autoAimEnabled then
 			targetModel, targetRoot = findNearestTarget(false)
 		end
 		__state.currentAimTarget = targetModel
-		if targetRoot and (__state.autoAimEnabled or autoLockEnabled) then
+		if targetRoot and (__state.autoAimEnabled or __state.autoLockEnabled) then
 			local origin = camera.CFrame.Position
 			local destination = targetRoot.Position
 			local delta = destination - origin
@@ -1386,7 +1386,7 @@ do
 			__state.aimLine.CFrame = CFrame.lookAt(origin, destination) * CFrame.new(0, 0, -delta.Magnitude / 2)
 			__state.aimLine.Transparency = 0.12
 			local desired = CFrame.lookAt(origin, destination)
-			if autoLockEnabled then
+			if __state.autoLockEnabled then
 				camera.CFrame = desired
 			elseif __state.autoAimEnabled then
 				camera.CFrame = camera.CFrame:Lerp(desired, math.clamp(dt * 8, 0, 1))
@@ -1406,8 +1406,8 @@ slider(__state.teleportSection, "teleportSpeed", 100, 250, 5,
 	function(v) return tostring(v) end)
 
 -- Player roster: headshot, display name, username, and a per-player teleport action.
-local __state.playerRows, playerSection = {}, section(__state.pvp, "secList")
-__state.playerBaseHeight = playerSection.h
+__state.playerRows, __state.playerSection = {}, section(__state.pvp, "secList")
+__state.playerBaseHeight = __state.playerSection.h
 local function teleportToPlayer(target)
 	if not target or target == __state.LocalPlayer then return end
 	local character = __state.LocalPlayer.Character
@@ -1431,13 +1431,13 @@ local function rebuildPlayerList()
 		entry.holder:Destroy()
 	end
 	table.clear(__state.playerRows)
-	playerSection.h = __state.playerBaseHeight
+	__state.playerSection.h = __state.playerBaseHeight
 	local roster = __state.Players:GetPlayers()
 	table.sort(roster, function(a, b)
 		return string.lower(a.DisplayName) < string.lower(b.DisplayName)
 	end)
 	for index, other in ipairs(roster) do
-		local holder = box("Frame", playerSection.card, 0, __state.playerBaseHeight + (index - 1) * 48, __state.ROW, 48)
+		local holder = box("Frame", __state.playerSection.card, 0, __state.playerBaseHeight + (index - 1) * 48, __state.ROW, 48)
 		holder.BackgroundTransparency = 1
 		local avatar = box("ImageLabel", holder, 12, 6, 36, 36, 18)
 		avatar.BackgroundColor3 = colors().button
@@ -1453,14 +1453,14 @@ local function rebuildPlayerList()
 		__state.playerRows[other] = { holder = holder }
 	end
 	local totalHeight = math.max(48, #roster * 48)
-	grow(playerSection, totalHeight)
+	grow(__state.playerSection, totalHeight)
 end
 rebuildPlayerList()
 connect(__state.Players.PlayerAdded, rebuildPlayerList)
 connect(__state.Players.PlayerRemoving, rebuildPlayerList)
 
 ---------------------------------------------------------------- Player page
-local __state.speedOriginal, jumpOriginal, collideOriginal = {}, {}, {}
+__state.speedOriginal, __state.jumpOriginal, __state.collideOriginal = {}, {}, {}
 local function restoreSpeed()
 	for h, value in pairs(__state.speedOriginal) do
 		pcall(function() h.WalkSpeed = value end)
@@ -1468,19 +1468,19 @@ local function restoreSpeed()
 	end
 end
 local function restoreJump()
-	for h, value in pairs(jumpOriginal) do
+	for h, value in pairs(__state.jumpOriginal) do
 		pcall(function() h.UseJumpPower, h.JumpPower = value[1], value[2] end)
-		jumpOriginal[h] = nil
+		__state.jumpOriginal[h] = nil
 	end
 end
 local function restoreCollide()
-	for part in pairs(collideOriginal) do
+	for part in pairs(__state.collideOriginal) do
 		pcall(function() part.CanCollide = true end)
-		collideOriginal[part] = nil
+		__state.collideOriginal[part] = nil
 	end
 end
-local player = pages.player
-__state.move = section(player, "secMove")
+__state.player = __state.pages.player
+__state.move = section(__state.player, "secMove")
 switch(__state.move, "speed", function() return __state.misc.speed end, function()
 	__state.misc.speed = not __state.misc.speed
 	if not __state.misc.speed then restoreSpeed() end
@@ -1499,21 +1499,21 @@ switch(__state.move, "noclip", function() return __state.misc.noclip end, functi
 	refresh()
 end)
 
-local __state.waterWalkEnabled, removeLavaEnabled = false, false
-local __state.waterPlatform, lavaOriginal = nil, {}
-__state.worldSection = section(player, "secWorld")
+__state.waterWalkEnabled, __state.removeLavaEnabled = false, false
+__state.waterPlatform, __state.lavaOriginal = nil, {}
+__state.worldSection = section(__state.player, "secWorld")
 switch(__state.worldSection, "walkWater", function() return __state.waterWalkEnabled end, function()
 	__state.waterWalkEnabled = not __state.waterWalkEnabled
 	if not __state.waterWalkEnabled and __state.waterPlatform then __state.waterPlatform:Destroy() __state.waterPlatform = nil end
 	refresh()
 end)
-switch(__state.worldSection, "removeLava", function() return removeLavaEnabled end, function()
-	removeLavaEnabled = not removeLavaEnabled
-	if not removeLavaEnabled then
-		for part, state in pairs(lavaOriginal) do
+switch(__state.worldSection, "removeLava", function() return __state.removeLavaEnabled end, function()
+	__state.removeLavaEnabled = not __state.removeLavaEnabled
+	if not __state.removeLavaEnabled then
+		for part, state in pairs(__state.lavaOriginal) do
 			if part and part.Parent then pcall(function() part.LocalTransparencyModifier = state.transparency part.CanCollide = state.collide end) end
 		end
-		table.clear(lavaOriginal)
+		table.clear(__state.lavaOriginal)
 	end
 	refresh()
 end)
@@ -1546,13 +1546,13 @@ local function updateWorldHelpers(dt)
 		__state.waterPlatform:Destroy()
 		__state.waterPlatform = nil
 	end
-	if removeLavaEnabled then
+	if __state.removeLavaEnabled then
 		__state.lavaScanElapsed = __state.lavaScanElapsed + (dt or 0)
 		if __state.lavaScanElapsed >= 1 then
 			__state.lavaScanElapsed = 0
 			for _, obj in ipairs(workspace:GetDescendants()) do
-				if isLavaPart(obj) and not lavaOriginal[obj] then
-					lavaOriginal[obj] = { transparency = obj.LocalTransparencyModifier, collide = obj.CanCollide }
+				if isLavaPart(obj) and not __state.lavaOriginal[obj] then
+					__state.lavaOriginal[obj] = { transparency = obj.LocalTransparencyModifier, collide = obj.CanCollide }
 					obj.LocalTransparencyModifier = 1
 					obj.CanCollide = false
 				end
@@ -1564,33 +1564,33 @@ local function updateWorldHelpers(dt)
 end
 connect(__state.RunService.Heartbeat, updateWorldHelpers)
 connect(workspace.DescendantAdded, function(obj)
-	if removeLavaEnabled and isLavaPart(obj) and not lavaOriginal[obj] then
-		lavaOriginal[obj] = { transparency = obj.LocalTransparencyModifier, collide = obj.CanCollide }
+	if __state.removeLavaEnabled and isLavaPart(obj) and not __state.lavaOriginal[obj] then
+		__state.lavaOriginal[obj] = { transparency = obj.LocalTransparencyModifier, collide = obj.CanCollide }
 		obj.LocalTransparencyModifier = 1
 		obj.CanCollide = false
 	end
 end)
 
-__state.view = section(player, "secView")
+__state.view = section(__state.player, "secView")
 slider(__state.view, "bright", -3, 3, 0.25, function() return __state.bright end, function(v) __state.bright = v applyBright() end,
 	function(v) return string.format("%+.2f", v) end)
-slider(__state.view, "glow", 0, 60, 2, function() return glowRange end, function(v) glowRange = v applyGlow() end)
+slider(__state.view, "glow", 0, 60, 2, function() return __state.glowRange end, function(v) __state.glowRange = v applyGlow() end)
 
-local __state.partsOf, parts, age = nil, {}, 0
+__state.partsOf, __state.parts, __state.age = nil, {}, 0
 connect(__state.RunService.Stepped, function()
 	local character = __state.LocalPlayer.Character
 	if not character then return end
 	if __state.misc.noclip then
-		age = age + 1
-		if character ~= __state.partsOf or age >= 30 then
-			__state.partsOf, parts, age = character, {}, 0
+		__state.age = __state.age + 1
+		if character ~= __state.partsOf or __state.age >= 30 then
+			__state.partsOf, __state.parts, __state.age = character, {}, 0
 			for _, p in ipairs(character:GetDescendants()) do
-				if p:IsA("BasePart") then table.insert(parts, p) end
+				if p:IsA("BasePart") then table.insert(__state.parts, p) end
 			end
 		end
-		for _, p in ipairs(parts) do
+		for _, p in ipairs(__state.parts) do
 			if p.CanCollide then
-				collideOriginal[p] = true
+				__state.collideOriginal[p] = true
 				p.CanCollide = false
 			end
 		end
@@ -1606,7 +1606,7 @@ local function applyMovement()
 		if h.WalkSpeed ~= __state.misc.speedValue then h.WalkSpeed = __state.misc.speedValue end
 	end
 	if __state.misc.jump then
-		jumpOriginal[h] = jumpOriginal[h] or { h.UseJumpPower, h.JumpPower }
+		__state.jumpOriginal[h] = __state.jumpOriginal[h] or { h.UseJumpPower, h.JumpPower }
 		if not h.UseJumpPower then h.UseJumpPower = true end
 		if h.JumpPower ~= __state.misc.jumpValue then h.JumpPower = __state.misc.jumpValue end
 	end
@@ -1616,14 +1616,14 @@ connect(__state.RunService.Heartbeat, applyMovement)
 connect(__state.RunService.RenderStepped, applyMovement)
 
 ---------------------------------------------------------------- Server page
-__state.serverPage = pages.server
-local __state.serverStatus, serverDetail, busy, playerLimit = "ready", "", false, 6
+__state.serverPage = __state.pages.server
+__state.serverStatus, __state.serverDetail, __state.busy, __state.playerLimit = "ready", "", false, 6
 local function setServer(kind, detail)
-	__state.serverStatus, serverDetail = kind, detail or ""
+	__state.serverStatus, __state.serverDetail = kind, detail or ""
 	refresh()
 end
 
-local __state.spare, tries = {}, 0 -- other candidates from the last hop
+__state.spare, __state.tries = {}, 0 -- other candidates from the last hop
 local function teleport(jobId)
 	setServer("joining")
 	local ok2, problem = pcall(function()
@@ -1644,8 +1644,8 @@ connect(__state.TeleportService.TeleportInitFailed, function(who, result, messag
 		return
 	end
 	local nextServer = table.remove(__state.spare)
-	if nextServer and tries < 3 then
-		tries = tries + 1
+	if nextServer and __state.tries < 3 then
+		__state.tries = __state.tries + 1
 		task.delay(1, function() if __state.alive then teleport(nextServer.id) end end)
 	else
 		setServer("tpFailed", text)
@@ -1659,39 +1659,39 @@ local function fetchServers()
 		local url = string.format("https://games.roblox.com/v1/games/%.0f/servers/Public", game.PlaceId)
 			.. "?sortOrder=Asc&excludeFullGames=true&limit=100"
 		if cursor then url = url .. "&cursor=" .. HttpService:UrlEncode(cursor) end
-		local ok2, data = pcall(function() return __state.HttpService:JSONDecode(game:HttpGet(url)) end)
-		if not ok2 or type(data) ~= "table" or type(data.data) ~= "table" then
+		local ok2, __state.data = pcall(function() return __state.HttpService:JSONDecode(game:HttpGet(url)) end)
+		if not ok2 or type(__state.data) ~= "table" or type(__state.data.data) ~= "table" then
 			if #found > 0 then break end
-			local text = tostring(data)
-			if type(data) == "table" and data.errors then text = "429" end
+			local text = tostring(__state.data)
+			if type(__state.data) == "table" and __state.data.errors then text = "429" end
 			return nil, text:find("429") and "limited" or "failed"
 		end
-		for _, server in ipairs(data.data) do
+		for _, server in ipairs(__state.data.data) do
 			if type(server.id) == "string" and server.id ~= game.JobId and type(server.playing) == "number"
 				and server.playing < (server.maxPlayers or 0) then
 				table.insert(found, server)
 			end
 		end
-		cursor = data.nextPageCursor
+		cursor = __state.data.nextPageCursor
 		if type(cursor) ~= "string" then break end
 	end
 	return found
 end
 
 local function hop(choose)
-	if busy then return end
-	busy = true
+	if __state.busy then return end
+	__state.busy = true
 	setServer("searching")
 	task.spawn(function()
 		local list, problem = fetchServers()
-		busy = false
+		__state.busy = false
 		if not __state.alive then return end
 		if not list then
 			setServer(problem)
 			return
 		end
 		local pick = choose(list)
-		__state.spare, tries = {}, 0
+		__state.spare, __state.tries = {}, 0
 		for _, server in ipairs(list) do
 			if pick and server ~= pick and server.playing < (server.maxPlayers or 0) - 1 then
 				table.insert(__state.spare, server)
@@ -1707,10 +1707,10 @@ do
 	local value = label(holder, __state.ROW - 274, 10, 260, 32, 13, true)
 	value.TextXAlignment, value.Text = Enum.TextXAlignment.Right, "..."
 	task.spawn(function()
-		local ok2, data = pcall(function()
+		local ok2, __state.data = pcall(function()
 			return game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId)
 		end)
-		value.Text = ok2 and type(data) == "table" and tostring(data.Name) or "?"
+		value.Text = ok2 and type(__state.data) == "table" and tostring(__state.data.Name) or "?"
 	end)
 end
 action(__state.here, "jobid", function() return T("copy") end, function()
@@ -1737,9 +1737,9 @@ do
 	local names = label(holder, 14, 8, __state.ROW - 28, 80, 12)
 	names.TextYAlignment = Enum.TextYAlignment.Top
 	painter(function()
-		local all, shown = __state.Players:GetPlayers(), {}
-		for i = 1, math.min(#all, 30) do shown[i] = tostring(all[i].DisplayName) end
-		names.Text = #all .. ": " .. table.concat(shown, ", ") .. (#all > 30 and " ..." or "")
+		local __state.all, shown = __state.Players:GetPlayers(), {}
+		for i = 1, math.min(#__state.all, 30) do shown[i] = tostring(__state.all[i].DisplayName) end
+		names.Text = #__state.all .. ": " .. table.concat(shown, ", ") .. (#__state.all > 30 and " ..." or "")
 	end)
 end
 
@@ -1781,7 +1781,7 @@ action(__state.hopSection, "under", function() return T("goBtn") end, function()
 	hop(function(list)
 		local quiet = {}
 		for _, server in ipairs(list) do
-			if server.playing > 0 and server.playing < playerLimit then table.insert(quiet, server) end
+			if server.playing > 0 and server.playing < __state.playerLimit then table.insert(quiet, server) end
 		end
 		return quiet[#quiet > 0 and math.random(#quiet) or 1]
 	end)
@@ -1813,25 +1813,25 @@ end)
 if not (ok and data.reload == false) then loadstring(readfile("FPSBoost.lua"))() end
 ]])
 end)
-slider(__state.hopSection, "limit", 2, 20, 1, function() return playerLimit end, function(v) playerLimit = v end)
+slider(__state.hopSection, "limit", 2, 20, 1, function() return __state.playerLimit end, function(v) __state.playerLimit = v end)
 
 ---------------------------------------------------------------- Settings page
-__state.settingsPage = pages.settings
+__state.settingsPage = __state.pages.settings
 __state.look = section(__state.settingsPage, "secLook")
 action(__state.look, "theme", function() return __state.themeName end, function()
 	__state.themeName = __state.THEME_ORDER[(table.find(__state.THEME_ORDER, __state.themeName) or 0) % #__state.THEME_ORDER + 1]
 	changed()
 end)
 action(__state.look, "language", function() return T("langName") end, function()
-	lang = lang == "en" and "vn" or "en"
+	__state.lang = __state.lang == "en" and "vn" or "en"
 	changed()
 end)
-slider(__state.look, "size", 85, 130, 5, function() return math.floor(userScale * 100 + 0.5) end,
-	function(v) userScale = v / 100 end, function(v) return v .. "%" end)
+slider(__state.look, "size", 85, 130, 5, function() return math.floor(__state.userScale * 100 + 0.5) end,
+	function(v) __state.userScale = v / 100 end, function(v) return v .. "%" end)
 slider(__state.look, "tween", 100, 250, 10, function() return __state.tweenSpeed end,
 	function(v) __state.tweenSpeed = v end, function(v) return v .. "%" end)
-action(__state.look, "key", function() return capturing and T("press") or keyName end, function()
-	capturing = true
+action(__state.look, "key", function() return __state.capturing and T("press") or __state.keyName end, function()
+	__state.capturing = true
 	refresh()
 end)
 do
@@ -1845,7 +1845,7 @@ do
 	connect(iconBox.FocusLost, function()
 		local digits = iconBox.Text:match("%d+")
 		if digits then
-			iconId = tonumber(digits)
+			__state.iconId = tonumber(digits)
 			setIcons()
 			saveConfig()
 		end
@@ -1857,7 +1857,7 @@ action(__state.help, "report", function() return __state.reportDone and T("copie
 	local lines = { "FPS Boost report v" .. VERSION, "placeId: " .. tostring(game.PlaceId) }
 	local ok2, name, ver = pcall(function() return identifyexecutor() end)
 	table.insert(lines, "executor: " .. (ok2 and (tostring(name) .. " " .. tostring(ver)) or "unknown"))
-	for _, entry in ipairs(iconLog) do table.insert(lines, "icon " .. entry) end
+	for _, entry in ipairs(__state.iconLog) do table.insert(lines, "icon " .. entry) end
 	pcall(function()
 		for _, entry in ipairs(game:GetService("LogService"):GetLogHistory()) do
 			if entry.messageType == Enum.MessageType.MessageError and #lines < 40 then
@@ -1871,13 +1871,13 @@ action(__state.help, "report", function() return __state.reportDone and T("copie
 	refresh()
 end)
 action(__state.help, "reset", function() return T("resetBtn") end, function()
-	__state.themeName, lang, userScale, keyName = "Cyborg", "en", 1, "RightShift"
-	__state.ringOn, ringSize, iconId, auto, capturing = false, 200, __state.ICON_ID, false, false
-	hiddenNames = {}
+	__state.themeName, __state.lang, __state.userScale, __state.keyName = "Cyborg", "en", 1, "RightShift"
+	__state.ringOn, __state.ringSize, __state.iconId, __state.auto, __state.capturing = false, 200, __state.ICON_ID, false, false
+	__state.hiddenNames = {}
 	__state.misc.noclip, __state.misc.speed, __state.misc.jump = false, false, false
 	__state.misc.speedValue, __state.misc.jumpValue = 32, 80
-	__state.bright, glowRange = 0, 0
-	__state.shape, tint, thick, spin, hudOn = 1, 1, 2, true, false
+	__state.bright, __state.glowRange = 0, 0
+	__state.shape, __state.tint, __state.thick, __state.spin, __state.hudOn = 1, 1, 2, true, false
 	__state.tweenSpeed, __state.autoReload = 100, true
 	applyBright()
 	applyGlow()
@@ -1891,12 +1891,12 @@ end)
 
 ---------------------------------------------------------------- navigation and dialog
 local function showPage(n)
-	__state.page, capturing = n, false
+	__state.page, __state.capturing = n, false
 	for i, id in ipairs(__state.PAGE_IDS) do
-		pages[id].frame.Visible = i == n
-		pages[id].glyph.Rotation = 0
+		__state.pages[id].frame.Visible = i == n
+		__state.pages[id].glyph.Rotation = 0
 	end
-	local current = pages[__state.PAGE_IDS[n]]
+	local current = __state.pages[__state.PAGE_IDS[n]]
 	current.glyph.Rotation = -25
 	__state.TweenService:Create(current.glyph, TweenInfo.new(0.5, Enum.EasingStyle.Back), { Rotation = 0 }):Play()
 	current.frame.Position = UDim2.fromOffset(172, 72)
@@ -1905,7 +1905,7 @@ local function showPage(n)
 	__state.watching = n == 2
 	if __state.watching then
 		for _, obj in ipairs(workspace:GetDescendants()) do noteEffect(obj) end
-		rebuildList()
+		__state.rebuildList()
 	else
 		refresh()
 	end
@@ -1946,14 +1946,14 @@ local function openWindow()
 	__state.TweenService:Create(__state.scaler, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Scale = target }):Play()
 end
 
-local __state.dragInput, dragStart, startPosition, dragTarget
+__state.dragInput, __state.dragStart, __state.startPosition, __state.dragTarget = nil
 __state.dragged = false
 local function draggable(handle, target)
 	connect(handle.InputBegan, function(input)
 		if input.UserInputType == Enum.UserInputType.MouseButton1
 			or input.UserInputType == Enum.UserInputType.Touch then
-			__state.dragInput, dragStart, startPosition = input, input.Position, target.Position
-			dragTarget, __state.dragged = target, false
+			__state.dragInput, __state.dragStart, __state.startPosition = input, input.Position, target.Position
+			__state.dragTarget, __state.dragged = target, false
 		end
 	end)
 end
@@ -1967,10 +1967,10 @@ connect(__state.UserInputService.InputChanged, function(input)
 		return
 	end
 	if __state.dragInput and (moving or input == __state.dragInput) then
-		local d = input.Position - dragStart
+		local d = input.Position - __state.dragStart
 		if d.Magnitude > 6 then __state.dragged = true end
-		dragTarget.Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + d.X,
-			startPosition.Y.Scale, startPosition.Y.Offset + d.Y)
+		__state.dragTarget.Position = UDim2.new(__state.startPosition.X.Scale, __state.startPosition.X.Offset + d.X,
+			__state.startPosition.Y.Scale, __state.startPosition.Y.Offset + d.Y)
 	end
 end)
 connect(__state.UserInputService.InputEnded, function(input)
@@ -1993,30 +1993,30 @@ connect(__state.minimize.Activated, function() __state.window.Visible = false en
 connect(__state.close.Activated, function() __state.dialog.Visible = true end)
 connect(__state.noButton.Activated, function() __state.dialog.Visible = false end)
 connect(__state.UserInputService.InputBegan, function(input, processed)
-	if capturing then
+	if __state.capturing then
 		if input.UserInputType == Enum.UserInputType.Keyboard then
-			capturing, keyName = false, input.KeyCode.Name
+			__state.capturing, __state.keyName = false, input.KeyCode.Name
 			changed()
 		end
-	elseif not processed and input.KeyCode.Name == keyName then
+	elseif not processed and input.KeyCode.Name == __state.keyName then
 		__state.gui.Enabled = not __state.gui.Enabled
 	end
 end)
 
-local __state.frames, elapsed = 0, 0
+__state.frames, __state.elapsed = 0, 0
 connect(__state.RunService.RenderStepped, function(dt)
-	__state.frames, elapsed = __state.frames + 1, elapsed + dt
-	if elapsed < 0.5 then return end
-	local rate = __state.frames / elapsed
-	__state.frames, elapsed = 0, 0
+	__state.frames, __state.elapsed = __state.frames + 1, __state.elapsed + dt
+	if __state.elapsed < 0.5 then return end
+	local rate = __state.frames / __state.elapsed
+	__state.frames, __state.elapsed = 0, 0
 	local shown = math.floor(rate + 0.5)
 	__state.fpsValue.Text = tostring(shown)
-	if hudOn then
+	if __state.hudOn then
 		local ok3, ping = pcall(function() return __state.LocalPlayer:GetNetworkPing() end)
 		__state.hud.Text = "FPS " .. shown .. " | " .. (ok3 and math.floor(ping * 2000 + 0.5) or "?") .. " ms"
 	end
-	if __state.listDirty and __state.page == 2 and __state.window.Visible then rebuildList() end
-	__state.lowSamples = (auto and rate < 30) and __state.lowSamples + 1 or 0
+	if __state.listDirty and __state.page == 2 and __state.window.Visible then __state.rebuildList() end
+	__state.lowSamples = (__state.auto and rate < 30) and __state.lowSamples + 1 or 0
 	local level = currentLevel()
 	if __state.lowSamples >= 12 and level and level < __state.MAXLEVEL then
 		__state.lowSamples = 0
@@ -2029,29 +2029,29 @@ local function unload()
 	if not __state.alive then return end
 	__state.alive = false
 	for _, c in ipairs(__state.connections) do c:Disconnect() end
-	__state.bright, glowRange = 0, 0
+	__state.bright, __state.glowRange = 0, 0
 	applyBright()
 	applyGlow()
-	if black then pcall(function() __state.RunService:Set3dRenderingEnabled(true) end) end
-	if rangeDisc then rangeDisc:Destroy() rangeDisc = nil end
+	if __state.black then pcall(function() __state.RunService:Set3dRenderingEnabled(true) end) end
+	if __state.rangeDisc then __state.rangeDisc:Destroy() __state.rangeDisc = nil end
 	if __state.aimLine then __state.aimLine:Destroy() end
 	if __state.waterPlatform then __state.waterPlatform:Destroy() __state.waterPlatform = nil end
-	for part, state in pairs(lavaOriginal) do
+	for part, state in pairs(__state.lavaOriginal) do
 		if part and part.Parent then pcall(function() part.LocalTransparencyModifier = state.transparency part.CanCollide = state.collide end) end
 	end
-	table.clear(lavaOriginal)
-	if cap ~= 0 then pcall(setfpscap, __state.originalCap) end
+	table.clear(__state.lavaOriginal)
+	if __state.cap ~= 0 then pcall(setfpscap, __state.originalCap) end
 	restoreCollide()
 	restoreSpeed()
 	restoreJump()
 	setPreset(0)
-	hiddenNames = {}
-	generation = generation + 1
+	__state.hiddenNames = {}
+	__state.generation = __state.generation + 1
 	updateGlobals()
 	for obj in pairs(__state.saved) do
 		if obj ~= __state.Lighting and obj ~= __state.Terrain then update(obj) end
 	end
-	ringGui:Destroy()
+	__state.ringGui:Destroy()
 end
 __state.stop = make("BindableFunction", __state.gui, { Name = "Stop" })
 __state.stop.OnInvoke = unload
@@ -2065,7 +2065,7 @@ local function intro()
     if AnimationModule and AnimationModule.Play then
         AnimationModule.Play(__state.gui, {
             Duration = 2.4,
-            LoadingText = __state.TEXT[lang].loading,
+            LoadingText = __state.TEXT[__state.lang].loading,
             Icon = __state.ICON_ID ~= 0 and ("rbxassetid://" .. ICON_ID) or "",
             OnComplete = function()
                 __state.launcher.Visible = true
@@ -2081,7 +2081,7 @@ end
 setIcons()
 showPage(1)
 __state.gui.Parent = __state.parentGui
-ringGui.Parent = __state.parentGui
+__state.ringGui.Parent = __state.parentGui
 intro()
 for _, obj in ipairs(workspace:GetDescendants()) do noteEffect(obj) end
 if anyOn() then applyFlags() end
