@@ -1713,7 +1713,7 @@ do
 		local ok2, data = pcall(function()
 			return game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId)
 		end)
-		value.Text = ok2 and type(__state.data) == "table" and tostring(__state.data.Name) or "?"
+		value.Text = ok2 and type(data) == "table" and tostring(data.Name) or "?"
 	end)
 end
 action(__state.here, "jobid", function() return T("copy") end, function()
