@@ -178,7 +178,8 @@ __state.TEXT = {
 
 ---------------------------------------------------------------- state
 __state.parentGui = nil
-local ok, __state.hui = pcall(function() return gethui() end)
+local ok
+ok, __state.hui = pcall(function() return gethui() end)
 if ok and typeof(__state.hui) == "Instance" then __state.parentGui = __state.hui
 else __state.parentGui = __state.LocalPlayer:WaitForChild("PlayerGui") end
 __state.VERSION = 23
