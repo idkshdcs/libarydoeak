@@ -2075,7 +2075,7 @@ local function intro()
         AnimationModule.Play(__state.gui, {
             Duration = 2.4,
             LoadingText = __state.TEXT[__state.lang].loading,
-            Icon = __state.ICON_ID ~= 0 and ("rbxassetid://" .. ICON_ID) or "",
+            Icon = __state.ICON_ID ~= 0 and ("rbxassetid://" .. tostring(__state.ICON_ID)) or "",
             OnComplete = function()
                 __state.launcher.Visible = true
                 openWindow()
