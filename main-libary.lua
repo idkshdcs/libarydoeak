@@ -255,8 +255,8 @@ local function saveConfig()
 end
 local function loadConfig()
 	if type(readfile) ~= "function" then return end
-	local ok2
-	ok2, __state.data = pcall(function() return __state.HttpService:JSONDecode(readfile(__state.CONFIG)) end)
+	local ok2, data = pcall(function() return __state.HttpService:JSONDecode(readfile(__state.CONFIG)) end)
+	__state.data = data
 	if not ok2 or type(__state.data) ~= "table" then return end
 	local function number(v, low, high, fallback)
 		if type(v) == "number" and v >= low and v <= high then return v end
@@ -1661,8 +1661,8 @@ local function fetchServers()
 		local url = string.format("https://games.roblox.com/v1/games/%.0f/servers/Public", game.PlaceId)
 			.. "?sortOrder=Asc&excludeFullGames=true&limit=100"
 		if cursor then url = url .. "&cursor=" .. HttpService:UrlEncode(cursor) end
-		local ok2
-		ok2, __state.data = pcall(function() return __state.HttpService:JSONDecode(game:HttpGet(url)) end)
+		local ok2, data = pcall(function() return __state.HttpService:JSONDecode(game:HttpGet(url)) end)
+		__state.data = data
 		if not ok2 or type(__state.data) ~= "table" or type(__state.data.data) ~= "table" then
 			if #found > 0 then break end
 			local text = tostring(__state.data)
@@ -1710,8 +1710,7 @@ do
 	local value = label(holder, __state.ROW - 274, 10, 260, 32, 13, true)
 	value.TextXAlignment, value.Text = Enum.TextXAlignment.Right, "..."
 	task.spawn(function()
-		local ok2
-		ok2, __state.data = pcall(function()
+		local ok2, data = pcall(function()
 			return game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId)
 		end)
 		value.Text = ok2 and type(__state.data) == "table" and tostring(__state.data.Name) or "?"
