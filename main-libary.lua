@@ -734,7 +734,7 @@ __state.brand = label(__state.side, 50, 12, 94, 34, 14, true)
 __state.brand.Active = true
 painter(function() __state.brand.Text = T("title") end)
 __state.version = label(__state.side, 12, __state.HEIGHT - 46, 126, 18, 10, false, true)
-__state.version.Text = "v" .. VERSION
+__state.version.Text = "v" .. __state.VERSION
 
 __state.heading = label(__state.window, 176, 12, 380, 22, 18, true)
 __state.subtitle = label(__state.window, 176, 34, 380, 18, 11, false, true)
@@ -1857,7 +1857,7 @@ end
 __state.help = section(__state.settingsPage, "secHelp")
 __state.reportDone = false
 action(__state.help, "report", function() return __state.reportDone and T("copied") or T("copy") end, function()
-	local lines = { "FPS Boost report v" .. VERSION, "placeId: " .. tostring(game.PlaceId) }
+	local lines = { "FPS Boost report v" .. __state.VERSION, "placeId: " .. tostring(game.PlaceId) }
 	local ok2, name, ver = pcall(function() return identifyexecutor() end)
 	table.insert(lines, "executor: " .. (ok2 and (tostring(name) .. " " .. tostring(ver)) or "unknown"))
 	for _, entry in ipairs(__state.iconLog) do table.insert(lines, "icon " .. entry) end
@@ -2089,7 +2089,7 @@ intro()
 for _, obj in ipairs(workspace:GetDescendants()) do noteEffect(obj) end
 if anyOn() then applyFlags() end
 __state.gui:SetAttribute("Version", __state.VERSION)
-print("[AutoBoost] loaded, version " .. VERSION)
+print("[AutoBoost] loaded, version " .. __state.VERSION)
 
 end
 
