@@ -5,6 +5,7 @@ print("[AutoBoost] starting")
 local AnimationModule = _G.__FPSBoostAnimation
 
 local function main()
+local __state = {}
 
 local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
@@ -30,7 +31,7 @@ local BUDGET = 0.002 -- seconds of sweep work per frame
 local WIDTH, HEIGHT = 660, 420
 local YELLOW = Color3.fromRGB(255, 214, 10)
 
-local THEMES = {
+__state.THEMES = {
 	Cyborg = { bg = Color3.fromRGB(6, 10, 16), card = Color3.fromRGB(11, 19, 29),
 		button = Color3.fromRGB(17, 30, 44), active = Color3.fromRGB(0, 229, 255),
 		activeText = Color3.fromRGB(2, 14, 20), text = Color3.fromRGB(214, 248, 255),
@@ -48,17 +49,17 @@ local THEMES = {
 		activeText = Color3.fromRGB(255, 255, 255), text = Color3.fromRGB(20, 20, 20),
 		border = Color3.fromRGB(120, 120, 120) },
 }
-local THEME_ORDER = { "Cyborg", "Graphite", "Black", "Silver" }
+__state.THEME_ORDER = { "Cyborg", "Graphite", "Black", "Silver" }
 
 -- Each flag and the level that turns it on.
-local FLAGS = {
+__state.FLAGS = {
 	{ "gray", 1 }, { "sky", 1 }, { "screen", 1 },
 	{ "particles", 2 }, { "shadows", 2 }, { "animations", 2 },
 	{ "textures", 3 }, { "lights", 3 }, { "accessories", 3 }, { "players", 3 },
 	{ "quality", 3 }, { "decor", 3 }, { "guis", 3 },
 }
 
-local TEXT = {
+__state.TEXT = {
 	en = {
 		title = "FPS Boost", on = "ON", offword = "OFF", langName = "English",
 		tabs = { "Boost", "Effects", "Switches", "PvP", "Player", "Server", "Settings" },
@@ -218,14 +219,14 @@ local function connect(signal, fn)
 end
 
 local function setPreset(n)
-	for _, f in ipairs(FLAGS) do flags[f[1]] = n >= f[2] end
+	for _, f in ipairs(__state.FLAGS) do flags[f[1]] = n >= f[2] end
 end
 setPreset(0)
 
 local function currentLevel()
 	for n = 0, MAXLEVEL do
 		local same = true
-		for _, f in ipairs(FLAGS) do
+		for _, f in ipairs(__state.FLAGS) do
 			if flags[f[1]] ~= (n >= f[2]) then same = false end
 		end
 		if same then return n end
@@ -237,14 +238,14 @@ local function anyOn()
 	return currentLevel() ~= 0 or next(hiddenNames) ~= nil
 end
 
-local CONFIG = "CuteBoost_v12.json"
+__state.CONFIG = "CuteBoost_v12.json"
 local autoReload = true
 local function saveConfig()
 	if type(writefile) ~= "function" then return end
 	pcall(function()
 		local names = {}
 		for name in pairs(hiddenNames) do table.insert(names, name) end
-		writefile(CONFIG, HttpService:JSONEncode({
+		writefile(__state.CONFIG, HttpService:JSONEncode({
 			theme = themeName, reload = autoReload, tween = tweenSpeed, lang = lang, scale = userScale, key = keyName, auto = auto,
 			hidden = names, ring = ringOn, ringSize = ringSize,
 			icon = iconId > 0 and iconId or nil,
@@ -253,14 +254,14 @@ local function saveConfig()
 end
 local function loadConfig()
 	if type(readfile) ~= "function" then return end
-	local ok2, data = pcall(function() return HttpService:JSONDecode(readfile(CONFIG)) end)
+	local ok2, data = pcall(function() return HttpService:JSONDecode(readfile(__state.CONFIG)) end)
 	if not ok2 or type(data) ~= "table" then return end
 	local function number(v, low, high, fallback)
 		if type(v) == "number" and v >= low and v <= high then return v end
 		return fallback
 	end
-	if THEMES[data.theme] then themeName = data.theme end
-	if TEXT[data.lang] then lang = data.lang end
+	if __state.THEMES[data.theme] then themeName = data.theme end
+	if __state.TEXT[data.lang] then lang = data.lang end
 	userScale = number(data.scale, 0.85, 1.3, 1)
 	tweenSpeed = number(data.tween, 100, 250, 100)
 	autoReload = data.reload ~= false
@@ -314,14 +315,14 @@ local function noteEffect(obj)
 	return true
 end
 
-local CLASSES = { "BasePart", "Decal", "Light", "SpecialMesh", "PostEffect", "Clouds", "Atmosphere",
+__state.CLASSES = { "BasePart", "Decal", "Light", "SpecialMesh", "PostEffect", "Clouds", "Atmosphere",
 	"Highlight", "Explosion", "Sky", "Animator", "SurfaceAppearance", "SurfaceGui", "BillboardGui" }
 local relevantClass = {}
 local function relevant(obj)
 	local result = relevantClass[obj.ClassName]
 	if result == nil then
 		result = isEffect(obj)
-		for _, class in ipairs(CLASSES) do result = result or obj:IsA(class) end
+		for _, class in ipairs(__state.CLASSES) do result = result or obj:IsA(class) end
 		relevantClass[obj.ClassName] = result
 	end
 	return result
@@ -606,9 +607,9 @@ pcall(function() ringGui.ScreenInsets = Enum.ScreenInsets.None end) -- true scre
 
 local painters = {} -- every closure that applies theme, language and state
 local function painter(fn) table.insert(painters, fn) end
-local function colors() return THEMES[themeName] end
+local function colors() return __state.THEMES[themeName] end
 local function muted() return colors().text:Lerp(colors().card, 0.38) end
-local function T(key) return TEXT[lang][key] end
+local function T(key) return __state.TEXT[lang][key] end
 
 local function make(class, parent, props)
 	local obj = Instance.new(class)
@@ -741,10 +742,10 @@ local close = button(window, WIDTH - 40, 16, 30, 30, 9)
 minimize.Text, close.Text = "–", "✕"
 painter(function() paint(minimize) paint(close) end)
 
-local PAGE_IDS = { "boost", "effects", "switches", "pvp", "player", "server", "settings" }
+__state.PAGE_IDS = { "boost", "effects", "switches", "pvp", "player", "server", "settings" }
 -- Icons are built from frames on a 20x20 grid: no emoji, no image assets.
 -- Each piece is { x, y, width, height, rotation, rounded, hollow } with x and y at its centre.
-local SHAPE_ICONS = {
+__state.SHAPE_ICONS = {
 	boost = { { 11, 6, 4, 11, 30 }, { 10, 10, 9, 3, 0 }, { 9, 14, 4, 11, 30 } },
 	effects = { { 9, 11, 3, 16, 0, true }, { 9, 11, 16, 3, 0, true }, { 9, 11, 6, 6, 45 }, { 16, 4, 4, 4, 45 } },
 	switches = { { 10, 5, 18, 8, 0, true, true }, { 14, 5, 4, 4, 0, true },
@@ -759,14 +760,14 @@ local SHAPE_ICONS = {
 }
 local navs, pages = {}, {}
 local page = 1
-for i, id in ipairs(PAGE_IDS) do
+for i, id in ipairs(__state.PAGE_IDS) do
 	local nav = button(side, 8, 62 + (i - 1) * 44, 134, 38)
 	local mark = box("Frame", nav, 4, 9, 4, 20)
 	round(mark)
 	local glyph = box("Frame", nav, 14, 9, 20, 20, 0)
 	glyph.BackgroundTransparency = 1
 	local fills, strokes = {}, {}
-	for _, p in ipairs(SHAPE_ICONS[id]) do
+	for _, p in ipairs(__state.SHAPE_ICONS[id]) do
 		local piece = make("Frame", glyph, {
 			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(p[1], p[2]),
 			Size = UDim2.fromOffset(p[3], p[4]), Rotation = p[5] or 0, BorderSizePixel = 0,
@@ -910,8 +911,8 @@ local bright, glowRange = 0, 0
 local originalExposure, glow
 local shape, tint, thick, spin, hudOn = 1, 1, 2, true, false
 local follow = false
-local SHAPES = { "Cyber", "Circle", "Cross", "Dot" }
-local TINTS = {
+__state.SHAPES = { "Cyber", "Circle", "Cross", "Dot" }
+__state.TINTS = {
 	{ "Yellow", YELLOW }, { "Cyan", Color3.fromRGB(0, 229, 255) },
 	{ "Red", Color3.fromRGB(255, 60, 80) }, { "Green", Color3.fromRGB(70, 255, 130) },
 }
@@ -944,7 +945,7 @@ end
 local function raise(n)
 	auto = false
 	local any = false
-	for _, f in ipairs(FLAGS) do
+	for _, f in ipairs(__state.FLAGS) do
 		if n >= f[2] and not flags[f[1]] then flags[f[1]], any = true, true end
 	end
 	if any then applyFlags() else setStatus("locked") end
@@ -998,7 +999,7 @@ hud.Position, hud.Visible, hud.Text = UDim2.new(1, -190, 0, 70), false, ""
 hud.Font, hud.TextSize = Enum.Font.Code, 14
 hud.BackgroundColor3, hud.TextColor3 = Color3.fromRGB(6, 10, 16), Color3.fromRGB(0, 229, 255)
 local function drawRing()
-	local name, color = SHAPES[shape], TINTS[tint][2]
+	local name, color = __state.SHAPES[shape], __state.TINTS[tint][2]
 	ring.Visible, ring.Size = ringOn, UDim2.fromOffset(ringSize, ringSize)
 	ringStroke.Color, ringStroke.Thickness = color, thick
 	ringStroke.Enabled = name == "Cyber" or name == "Circle"
@@ -1203,12 +1204,12 @@ switch(cross, "follow", function() return follow end, function()
 	if not follow then ring.Position = UDim2.fromScale(0.5, 0.5) end
 	refresh()
 end)
-action(cross, "shape", function() return SHAPES[shape] end, function()
-	shape = shape % #SHAPES + 1
+action(cross, "shape", function() return __state.SHAPES[shape] end, function()
+	shape = shape % #__state.SHAPES + 1
 	refresh()
 end)
-action(cross, "tint", function() return TINTS[tint][1] end, function()
-	tint = tint % #TINTS + 1
+action(cross, "tint", function() return __state.TINTS[tint][1] end, function()
+	tint = tint % #__state.TINTS + 1
 	refresh()
 end)
 slider(cross, "ringSize", 40, 600, 10, function() return ringSize end, function(v) ringSize = v drawRing() end)
@@ -1818,7 +1819,7 @@ slider(hopSection, "limit", 2, 20, 1, function() return playerLimit end, functio
 local settingsPage = pages.settings
 local look = section(settingsPage, "secLook")
 action(look, "theme", function() return themeName end, function()
-	themeName = THEME_ORDER[(table.find(THEME_ORDER, themeName) or 0) % #THEME_ORDER + 1]
+	themeName = __state.THEME_ORDER[(table.find(__state.THEME_ORDER, themeName) or 0) % #__state.THEME_ORDER + 1]
 	changed()
 end)
 action(look, "language", function() return T("langName") end, function()
@@ -1891,11 +1892,11 @@ end)
 ---------------------------------------------------------------- navigation and dialog
 local function showPage(n)
 	page, capturing = n, false
-	for i, id in ipairs(PAGE_IDS) do
+	for i, id in ipairs(__state.PAGE_IDS) do
 		pages[id].frame.Visible = i == n
 		pages[id].glyph.Rotation = 0
 	end
-	local current = pages[PAGE_IDS[n]]
+	local current = pages[__state.PAGE_IDS[n]]
 	current.glyph.Rotation = -25
 	TweenService:Create(current.glyph, TweenInfo.new(0.5, Enum.EasingStyle.Back), { Rotation = 0 }):Play()
 	current.frame.Position = UDim2.fromOffset(172, 72)
@@ -1912,7 +1913,7 @@ end
 painter(function()
 	heading.Text, subtitle.Text = T("tabs")[page], T("help")[page]
 end)
-for i = 1, #PAGE_IDS do connect(navs[i].Activated, function() showPage(i) end) end
+for i = 1, #__state.PAGE_IDS do connect(navs[i].Activated, function() showPage(i) end) end
 
 local dialog = button(window, 0, 0, WIDTH, HEIGHT, 16)
 dialog.ZIndex, dialog.Visible, dialog.AutoButtonColor = 10, false, false
@@ -2064,7 +2065,7 @@ local function intro()
     if AnimationModule and AnimationModule.Play then
         AnimationModule.Play(gui, {
             Duration = 2.4,
-            LoadingText = TEXT[lang].loading,
+            LoadingText = __state.TEXT[lang].loading,
             Icon = ICON_ID ~= 0 and ("rbxassetid://" .. ICON_ID) or "",
             OnComplete = function()
                 launcher.Visible = true
