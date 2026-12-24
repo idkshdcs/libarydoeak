@@ -7,29 +7,29 @@ local AnimationModule = _G.__FPSBoostAnimation
 local function main()
 local __state = {}
 
-local Players = game:GetService("Players")
-local Lighting = game:GetService("Lighting")
-local UserInputService = game:GetService("UserInputService")
-local RunService = game:GetService("RunService")
-local HttpService = game:GetService("HttpService")
-local RealTweenService = game:GetService("TweenService")
-local tweenSpeed = 100 -- percent; higher makes menu animations quicker
+__state.Players = game:GetService("Players")
+__state.Lighting = game:GetService("Lighting")
+__state.UserInputService = game:GetService("UserInputService")
+__state.RunService = game:GetService("RunService")
+__state.HttpService = game:GetService("HttpService")
+__state.RealTweenService = game:GetService("TweenService")
+__state.tweenSpeed = 100 -- percent; higher makes menu animations quicker
 local TweenService = {
 	Create = function(_, object, info, goal)
-		return RealTweenService:Create(object, TweenInfo.new(info.Time * 100 / tweenSpeed,
+		return __state.RealTweenService:Create(object, TweenInfo.new(info.Time * 100 / __state.tweenSpeed,
 			info.EasingStyle, info.EasingDirection, info.RepeatCount, info.Reverses), goal)
 	end,
 }
-local TeleportService = game:GetService("TeleportService")
+__state.TeleportService = game:GetService("TeleportService")
 
-local LocalPlayer = Players.LocalPlayer
-local Terrain = workspace:FindFirstChildOfClass("Terrain")
+__state.LocalPlayer = __state.Players.LocalPlayer
+__state.Terrain = workspace:FindFirstChildOfClass("Terrain")
 
-local ICON_ID = 15274979310 -- 0 = no picture
-local MAXLEVEL = 3
-local BUDGET = 0.002 -- seconds of sweep work per frame
-local WIDTH, HEIGHT = 660, 420
-local YELLOW = Color3.fromRGB(255, 214, 10)
+__state.ICON_ID = 15274979310 -- 0 = no picture
+__state.MAXLEVEL = 3
+__state.BUDGET = 0.002 -- seconds of sweep work per frame
+__state.WIDTH, __state.HEIGHT = 660, 420
+__state.YELLOW = Color3.fromRGB(255, 214, 10)
 
 __state.THEMES = {
 	Cyborg = { bg = Color3.fromRGB(6, 10, 16), card = Color3.fromRGB(11, 19, 29),
@@ -180,7 +180,7 @@ __state.TEXT = {
 local parentGui
 local ok, hui = pcall(function() return gethui() end)
 if ok and typeof(hui) == "Instance" then parentGui = hui
-else parentGui = LocalPlayer:WaitForChild("PlayerGui") end
+else parentGui = __state.LocalPlayer:WaitForChild("PlayerGui") end
 local VERSION = 23
 -- Refuse only a copy of this version that finished loading. Older or half-loaded
 -- copies are stopped and replaced, so they can never block a new run.
@@ -204,7 +204,7 @@ for _, name in ipairs({ "CuteBoostUI", "CuteBoostRing" }) do
 end
 
 local themeName, lang, userScale, keyName = "Cyborg", "en", 1, "RightShift"
-local ringOn, ringSize, iconId, auto = false, 200, ICON_ID, false
+local ringOn, ringSize, iconId, auto = false, 200, __state.ICON_ID, false
 local flags, hiddenNames, foundNames, foundCount = {}, {}, {}, 0
 local saved, detached, skies = {}, {}, {}
 local animators, frozen = {}, {}
@@ -224,7 +224,7 @@ end
 setPreset(0)
 
 local function currentLevel()
-	for n = 0, MAXLEVEL do
+	for n = 0, __state.MAXLEVEL do
 		local same = true
 		for _, f in ipairs(__state.FLAGS) do
 			if flags[f[1]] ~= (n >= f[2]) then same = false end
@@ -245,8 +245,8 @@ local function saveConfig()
 	pcall(function()
 		local names = {}
 		for name in pairs(hiddenNames) do table.insert(names, name) end
-		writefile(__state.CONFIG, HttpService:JSONEncode({
-			theme = themeName, reload = autoReload, tween = tweenSpeed, lang = lang, scale = userScale, key = keyName, auto = auto,
+		writefile(__state.CONFIG, __state.HttpService:JSONEncode({
+			theme = themeName, reload = autoReload, tween = __state.tweenSpeed, lang = lang, scale = userScale, key = keyName, auto = auto,
 			hidden = names, ring = ringOn, ringSize = ringSize,
 			icon = iconId > 0 and iconId or nil,
 		}))
@@ -254,7 +254,7 @@ local function saveConfig()
 end
 local function loadConfig()
 	if type(readfile) ~= "function" then return end
-	local ok2, data = pcall(function() return HttpService:JSONDecode(readfile(__state.CONFIG)) end)
+	local ok2, data = pcall(function() return __state.HttpService:JSONDecode(readfile(__state.CONFIG)) end)
 	if not ok2 or type(data) ~= "table" then return end
 	local function number(v, low, high, fallback)
 		if type(v) == "number" and v >= low and v <= high then return v end
@@ -263,10 +263,10 @@ local function loadConfig()
 	if __state.THEMES[data.theme] then themeName = data.theme end
 	if __state.TEXT[data.lang] then lang = data.lang end
 	userScale = number(data.scale, 0.85, 1.3, 1)
-	tweenSpeed = number(data.tween, 100, 250, 100)
+	__state.tweenSpeed = number(data.tween, 100, 250, 100)
 	autoReload = data.reload ~= false
 	ringSize = number(data.ringSize, 40, 600, 200)
-	iconId = math.floor(number(data.icon, 1, 1e18, ICON_ID))
+	iconId = math.floor(number(data.icon, 1, 1e18, __state.ICON_ID))
 	ringOn, auto = data.ring == true, data.auto == true
 	if type(data.key) == "string" and pcall(function() return Enum.KeyCode[data.key] end) then
 		keyName = data.key
@@ -290,7 +290,7 @@ local function ownerOf(obj)
 	while node and node ~= workspace do
 		if node:IsA("Accessory") then inAccessory = true end
 		if node:IsA("Model") then
-			local player = Players:GetPlayerFromCharacter(node)
+			local player = __state.Players:GetPlayerFromCharacter(node)
 			if player then return player, inAccessory end
 		end
 		node = node.Parent
@@ -367,7 +367,7 @@ local function desired(obj)
 	local hides = flags.players or flags.accessories or flags.decor or next(hiddenNames)
 	if hides and (obj:IsA("BasePart") or obj:IsA("Decal")) then
 		if lookup() then
-			if owner ~= LocalPlayer and (flags.players or (flags.accessories and inAccessory)) then
+			if owner ~= __state.LocalPlayer and (flags.players or (flags.accessories and inAccessory)) then
 				want.Transparency = 1
 			end
 		elseif obj:IsA("BasePart") and not obj:IsA("Terrain") and not obj.CanCollide then
@@ -394,7 +394,7 @@ local function reattach(store)
 end
 
 local function freeze(animator)
-	local mine = LocalPlayer.Character
+	local mine = __state.LocalPlayer.Character
 	if mine and animator:IsDescendantOf(mine) then return end -- own tracks keep tools working
 	pcall(function()
 		for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
@@ -465,8 +465,8 @@ local function setHidden(obj, prop, value, on)
 end
 
 local function updateGlobals()
-	setHidden(Terrain, "Decoration", false, flags.textures)
-	pcall(function() setHidden(Lighting, "Technology", Enum.Technology.Compatibility, flags.quality) end)
+	setHidden(__state.Terrain, "Decoration", false, flags.textures)
+	pcall(function() setHidden(__state.Lighting, "Technology", Enum.Technology.Compatibility, flags.quality) end)
 	local function set(obj, prop, value)
 		if not obj then return end
 		pcall(function()
@@ -481,13 +481,13 @@ local function updateGlobals()
 			saved[obj] = next(original) and original or nil
 		end)
 	end
-	set(Lighting, "GlobalShadows", false)
-	set(Lighting, "EnvironmentDiffuseScale", 0)
-	set(Lighting, "EnvironmentSpecularScale", 0)
-	set(Terrain, "WaterWaveSize", 0)
-	set(Terrain, "WaterWaveSpeed", 0)
-	set(Terrain, "WaterReflectance", 0)
-	set(Terrain, "WaterTransparency", 1)
+	set(__state.Lighting, "GlobalShadows", false)
+	set(__state.Lighting, "EnvironmentDiffuseScale", 0)
+	set(__state.Lighting, "EnvironmentSpecularScale", 0)
+	set(__state.Terrain, "WaterWaveSize", 0)
+	set(__state.Terrain, "WaterWaveSpeed", 0)
+	set(__state.Terrain, "WaterReflectance", 0)
+	set(__state.Terrain, "WaterTransparency", 1)
 	if not flags.textures then reattach(detached) end
 	if not flags.animations then
 		for track, speed in pairs(frozen) do
@@ -499,7 +499,7 @@ local function updateGlobals()
 		if flags.gray and not grayEffect then
 			grayEffect = Instance.new("ColorCorrectionEffect")
 			grayEffect.Saturation = -1
-			grayEffect.Parent = Lighting
+			grayEffect.Parent = __state.Lighting
 		elseif not flags.gray and grayEffect then
 			grayEffect:Destroy()
 			grayEffect = nil
@@ -513,7 +513,7 @@ local function updateGlobals()
 			end
 			blankSky.CelestialBodiesShown = false
 			blankSky.StarCount = 0
-			blankSky.Parent = Lighting
+			blankSky.Parent = __state.Lighting
 		elseif not flags.sky then
 			if blankSky then
 				blankSky:Destroy()
@@ -536,7 +536,7 @@ end
 
 local function allObjects()
 	local list = workspace:GetDescendants()
-	for _, obj in ipairs(Lighting:GetDescendants()) do table.insert(list, obj) end
+	for _, obj in ipairs(__state.Lighting:GetDescendants()) do table.insert(list, obj) end
 	return list
 end
 
@@ -548,8 +548,8 @@ local function sweep(visit, onDone)
 		local started = os.clock()
 		for i, obj in ipairs(allObjects()) do
 			if mine ~= generation then return end
-			if obj ~= Terrain then visit(obj) end
-			if i % 64 == 0 and os.clock() - started > BUDGET then
+			if obj ~= __state.Terrain then visit(obj) end
+			if i % 64 == 0 and os.clock() - started > __state.BUDGET then
 				task.wait()
 				started = os.clock()
 			end
@@ -568,12 +568,12 @@ local function onAdded(obj)
 	end
 end
 connect(workspace.DescendantAdded, onAdded)
-connect(Lighting.DescendantAdded, onAdded)
+connect(__state.Lighting.DescendantAdded, onAdded)
 
 local sinceFreeze = 0
-connect(RunService.Heartbeat, function(dt)
+connect(__state.RunService.Heartbeat, function(dt)
 	local started = os.clock()
-	while head <= tail and os.clock() - started <= BUDGET do
+	while head <= tail and os.clock() - started <= __state.BUDGET do
 		local obj = queue[head]
 		queue[head] = nil
 		head = head + 1
@@ -718,27 +718,27 @@ local function setIcons()
 end
 
 ---------------------------------------------------------------- window frame
-local window = box("Frame", gui, 80, 20, WIDTH, HEIGHT, 16)
+local window = box("Frame", gui, 80, 20, __state.WIDTH, __state.HEIGHT, 16)
 window.Active, window.Visible = true, false
 outline(window)
 painter(function() window.BackgroundColor3 = colors().bg end)
 local scaler = make("UIScale", window, {})
 
-local side = box("Frame", window, 10, 10, 150, HEIGHT - 20, 12)
+local side = box("Frame", window, 10, 10, 150, __state.HEIGHT - 20, 12)
 outline(side)
 painter(function() side.BackgroundColor3 = colors().card end)
 makeIcon(side, 10, 12, 34)
 local brand = label(side, 50, 12, 94, 34, 14, true)
 brand.Active = true
 painter(function() brand.Text = T("title") end)
-local version = label(side, 12, HEIGHT - 46, 126, 18, 10, false, true)
+local version = label(side, 12, __state.HEIGHT - 46, 126, 18, 10, false, true)
 version.Text = "v" .. VERSION
 
 local heading = label(window, 176, 12, 380, 22, 18, true)
 local subtitle = label(window, 176, 34, 380, 18, 11, false, true)
 heading.Active = true
-local minimize = button(window, WIDTH - 76, 16, 30, 30, 9)
-local close = button(window, WIDTH - 40, 16, 30, 30, 9)
+local minimize = button(window, __state.WIDTH - 76, 16, 30, 30, 9)
+local close = button(window, __state.WIDTH - 40, 16, 30, 30, 9)
 minimize.Text, close.Text = "–", "✕"
 painter(function() paint(minimize) paint(close) end)
 
@@ -792,7 +792,7 @@ for i, id in ipairs(__state.PAGE_IDS) do
 		for _, stroke in ipairs(strokes) do stroke.Color = tone end
 	end)
 	local frame = make("ScrollingFrame", window, {
-		Position = UDim2.fromOffset(172, 60), Size = UDim2.fromOffset(478, HEIGHT - 70),
+		Position = UDim2.fromOffset(172, 60), Size = UDim2.fromOffset(478, __state.HEIGHT - 70),
 		BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4,
 		CanvasSize = UDim2.fromOffset(0, 0), Visible = false,
 	})
@@ -913,7 +913,7 @@ local shape, tint, thick, spin, hudOn = 1, 1, 2, true, false
 local follow = false
 __state.SHAPES = { "Cyber", "Circle", "Cross", "Dot" }
 __state.TINTS = {
-	{ "Yellow", YELLOW }, { "Cyan", Color3.fromRGB(0, 229, 255) },
+	{ "Yellow", __state.YELLOW }, { "Cyan", Color3.fromRGB(0, 229, 255) },
 	{ "Red", Color3.fromRGB(255, 60, 80) }, { "Green", Color3.fromRGB(70, 255, 130) },
 }
 
@@ -933,7 +933,7 @@ local function applyScale()
 	local camera = workspace.CurrentCamera
 	local fit = 1
 	if camera and camera.ViewportSize.Y > 100 then
-		fit = math.min(1, (camera.ViewportSize.Y - 30) / HEIGHT, (camera.ViewportSize.X - 90) / WIDTH)
+		fit = math.min(1, (camera.ViewportSize.Y - 30) / __state.HEIGHT, (camera.ViewportSize.X - 90) / __state.WIDTH)
 	end
 	scaler.Scale = fit * userScale
 end
@@ -954,15 +954,15 @@ local function onOff(value) return value and T("on") or T("offword") end
 
 local function applyBright()
 	if bright ~= 0 then
-		originalExposure = originalExposure or Lighting.ExposureCompensation
-		Lighting.ExposureCompensation = originalExposure + bright
+		originalExposure = originalExposure or __state.Lighting.ExposureCompensation
+		__state.Lighting.ExposureCompensation = originalExposure + bright
 	elseif originalExposure then
-		Lighting.ExposureCompensation = originalExposure
+		__state.Lighting.ExposureCompensation = originalExposure
 		originalExposure = nil
 	end
 end
 local function applyGlow()
-	local character = LocalPlayer.Character
+	local character = __state.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if glowRange <= 0 or not root then
 		if glow then glow:Destroy() glow = nil end
@@ -974,7 +974,7 @@ local function applyGlow()
 	end
 	glow.Range = glowRange
 end
-connect(LocalPlayer.CharacterAdded, function()
+connect(__state.LocalPlayer.CharacterAdded, function()
 	task.delay(1, function() if alive then applyGlow() end end)
 end)
 
@@ -985,7 +985,7 @@ local ring = make("Frame", ringGui, {
 })
 corner(ring)
 round(ring)
-local ringStroke = make("UIStroke", ring, { Color = YELLOW, Thickness = 2 })
+local ringStroke = make("UIStroke", ring, { Color = __state.YELLOW, Thickness = 2 })
 local function bar(x, y)
 	return make("Frame", ring, {
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x, y), BorderSizePixel = 0 })
@@ -1016,9 +1016,9 @@ local function drawRing()
 	hud.Visible = hudOn
 end
 painter(drawRing)
-connect(RunService.RenderStepped, function(dt)
+connect(__state.RunService.RenderStepped, function(dt)
 	if ringOn and follow then
-		local mouse = UserInputService:GetMouseLocation()
+		local mouse = __state.UserInputService:GetMouseLocation()
 		ring.Position = UDim2.fromOffset(mouse.X, mouse.Y)
 	end
 	if ringOn and spin and shape == 1 then ring.Rotation = (ring.Rotation + dt * 60) % 360 end
@@ -1029,7 +1029,7 @@ local boost = pages.boost
 local modeSection = section(boost, "secMode")
 do
 	local holder = row(modeSection, 108)
-	for n = 0, MAXLEVEL do
+	for n = 0, __state.MAXLEVEL do
 		local tile = button(holder, 12 + n * 112, 12, 106, 52, 10)
 		tile.Font, tile.TextSize = Enum.Font.GothamBold, 15
 		painter(function()
@@ -1071,7 +1071,7 @@ switch(perf, "auto", function() return auto end, function()
 	changed()
 end)
 switch(perf, "black", function() return black end, function()
-	if pcall(function() RunService:Set3dRenderingEnabled(black) end) then
+	if pcall(function() __state.RunService:Set3dRenderingEnabled(black) end) then
 		black = not black
 		refresh()
 	else
@@ -1116,7 +1116,7 @@ action(tools, "delete", function() return confirming and T("confirm") or T("dele
 		local remove = isEffect(obj) or obj:IsA("Decal")
 		if obj:IsA("Accessory") then
 			local owner = ownerOf(obj)
-			remove = owner ~= nil and owner ~= LocalPlayer
+			remove = owner ~= nil and owner ~= __state.LocalPlayer
 		end
 		if remove and pcall(function() obj:Destroy() end) then
 			saved[obj] = nil
@@ -1181,7 +1181,7 @@ local function flagSwitch(sec, key)
 end
 local switches = pages.switches
 local all = section(switches, "secQuick")
-action(all, "selectAll", function() return T("selectAllBtn") end, function() raise(MAXLEVEL) end)
+action(all, "selectAll", function() return T("selectAllBtn") end, function() raise(__state.MAXLEVEL) end)
 for _, group in ipairs({
 	{ "secLight", { "gray", "sky", "screen", "shadows", "lights" } },
 	{ "secFx", { "particles", "animations" } },
@@ -1223,7 +1223,7 @@ switch(info, "hud", function() return hudOn end, function()
 	hudOn = not hudOn
 	refresh()
 end)
-action(info, "pvpFast", function() return T("run") end, function() raise(MAXLEVEL) end)
+action(info, "pvpFast", function() return T("run") end, function() raise(__state.MAXLEVEL) end)
 
 -- Local attack-range visualizer. This is a client-side indicator, not a server hitbox.
 local attackRange, rangeDisc = 30, nil
@@ -1250,11 +1250,11 @@ do
 	rangeDisc.CanQuery = false
 	rangeDisc.Material = Enum.Material.Neon
 	rangeDisc.Transparency = 0.88
-	rangeDisc.Color = YELLOW
+	rangeDisc.Color = __state.YELLOW
 	rangeDisc.Size = Vector3.new(0.12, attackRange * 2, attackRange * 2)
 	rangeDisc.Parent = workspace
-	connect(RunService.RenderStepped, function()
-		local character = LocalPlayer.Character
+	connect(__state.RunService.RenderStepped, function()
+		local character = __state.LocalPlayer.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
 		if root then
 			rangeDisc.Size = Vector3.new(0.12, attackRange * 2, attackRange * 2)
@@ -1278,7 +1278,7 @@ aimLine.Parent = workspace
 local currentAimTarget = nil
 
 local function getLivingTarget(model)
-	if not model or model == LocalPlayer.Character then return nil end
+	if not model or model == __state.LocalPlayer.Character then return nil end
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("Head")
 	if hum and hum.Health > 0 and root and root:IsA("BasePart") then return hum, root end
@@ -1286,13 +1286,13 @@ local function getLivingTarget(model)
 end
 
 local function findNearestTarget(playersOnly)
-	local character = LocalPlayer.Character
+	local character = __state.LocalPlayer.Character
 	local origin = character and character:FindFirstChild("HumanoidRootPart")
 	if not origin then return nil end
 	local bestModel, bestRoot, bestDistance = nil, nil, attackRange
 	if playersOnly then
-		for _, plr in ipairs(Players:GetPlayers()) do
-			if plr ~= LocalPlayer then
+		for _, plr in ipairs(__state.Players:GetPlayers()) do
+			if plr ~= __state.LocalPlayer then
 				local hum, root = getLivingTarget(plr.Character)
 				if hum and root then
 					local distance = (root.Position - origin.Position).Magnitude
@@ -1328,12 +1328,12 @@ end)
 
 do
 	local attackElapsed = 0
-	connect(RunService.Heartbeat, function(dt)
+	connect(__state.RunService.Heartbeat, function(dt)
 		if not autoAttackEnabled then return end
 		attackElapsed = attackElapsed + dt
 		if attackElapsed < 0.3 then return end
 		attackElapsed = 0
-		local character = LocalPlayer.Character
+		local character = __state.LocalPlayer.Character
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 		local tool = character and character:FindFirstChildOfClass("Tool")
 		if not humanoid or humanoid.Health <= 0 or not tool then return end
@@ -1368,7 +1368,7 @@ end
 
 do
 	local camera = workspace.CurrentCamera
-	connect(RunService.RenderStepped, function(dt)
+	connect(__state.RunService.RenderStepped, function(dt)
 		camera = workspace.CurrentCamera or camera
 		if not camera then aimLine.Transparency = 1 return end
 		local targetModel, targetRoot
@@ -1409,8 +1409,8 @@ slider(teleportSection, "teleportSpeed", 100, 250, 5,
 local playerRows, playerSection = {}, section(pvp, "secList")
 local playerBaseHeight = playerSection.h
 local function teleportToPlayer(target)
-	if not target or target == LocalPlayer then return end
-	local character = LocalPlayer.Character
+	if not target or target == __state.LocalPlayer then return end
+	local character = __state.LocalPlayer.Character
 	local targetCharacter = target.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local targetRoot = targetCharacter and targetCharacter:FindFirstChild("HumanoidRootPart")
@@ -1422,7 +1422,7 @@ local function teleportToPlayer(target)
 	local destination = targetRoot.CFrame * CFrame.new(0, 0, 3)
 	local distance = (destination.Position - root.Position).Magnitude
 	local duration = math.max(distance / teleportTweenSpeed, 0.08)
-	local tween = RealTweenService:Create(root, TweenInfo.new(duration, Enum.EasingStyle.Linear),
+	local tween = __state.RealTweenService:Create(root, TweenInfo.new(duration, Enum.EasingStyle.Linear),
 		{ CFrame = destination })
 	tween:Play()
 end
@@ -1432,7 +1432,7 @@ local function rebuildPlayerList()
 	end
 	table.clear(playerRows)
 	playerSection.h = playerBaseHeight
-	local roster = Players:GetPlayers()
+	local roster = __state.Players:GetPlayers()
 	table.sort(roster, function(a, b)
 		return string.lower(a.DisplayName) < string.lower(b.DisplayName)
 	end)
@@ -1456,8 +1456,8 @@ local function rebuildPlayerList()
 	grow(playerSection, totalHeight)
 end
 rebuildPlayerList()
-connect(Players.PlayerAdded, rebuildPlayerList)
-connect(Players.PlayerRemoving, rebuildPlayerList)
+connect(__state.Players.PlayerAdded, rebuildPlayerList)
+connect(__state.Players.PlayerRemoving, rebuildPlayerList)
 
 ---------------------------------------------------------------- Player page
 local speedOriginal, jumpOriginal, collideOriginal = {}, {}, {}
@@ -1525,7 +1525,7 @@ local function isLavaPart(obj)
 end
 local lavaScanElapsed = 0
 local function updateWorldHelpers(dt)
-	local character = LocalPlayer.Character
+	local character = __state.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if waterWalkEnabled and root then
 		if not waterPlatform or not waterPlatform.Parent then
@@ -1562,7 +1562,7 @@ local function updateWorldHelpers(dt)
 		lavaScanElapsed = 0
 	end
 end
-connect(RunService.Heartbeat, updateWorldHelpers)
+connect(__state.RunService.Heartbeat, updateWorldHelpers)
 connect(workspace.DescendantAdded, function(obj)
 	if removeLavaEnabled and isLavaPart(obj) and not lavaOriginal[obj] then
 		lavaOriginal[obj] = { transparency = obj.LocalTransparencyModifier, collide = obj.CanCollide }
@@ -1577,8 +1577,8 @@ slider(view, "bright", -3, 3, 0.25, function() return bright end, function(v) br
 slider(view, "glow", 0, 60, 2, function() return glowRange end, function(v) glowRange = v applyGlow() end)
 
 local partsOf, parts, age = nil, {}, 0
-connect(RunService.Stepped, function()
-	local character = LocalPlayer.Character
+connect(__state.RunService.Stepped, function()
+	local character = __state.LocalPlayer.Character
 	if not character then return end
 	if misc.noclip then
 		age = age + 1
@@ -1598,7 +1598,7 @@ connect(RunService.Stepped, function()
 end)
 
 local function applyMovement()
-	local character = LocalPlayer.Character
+	local character = __state.LocalPlayer.Character
 	local h = character and character:FindFirstChildOfClass("Humanoid")
 	if not h then return end
 	if misc.speed then
@@ -1611,9 +1611,9 @@ local function applyMovement()
 		if h.JumpPower ~= misc.jumpValue then h.JumpPower = misc.jumpValue end
 	end
 end
-connect(RunService.Stepped, applyMovement)
-connect(RunService.Heartbeat, applyMovement)
-connect(RunService.RenderStepped, applyMovement)
+connect(__state.RunService.Stepped, applyMovement)
+connect(__state.RunService.Heartbeat, applyMovement)
+connect(__state.RunService.RenderStepped, applyMovement)
 
 ---------------------------------------------------------------- Server page
 local serverPage = pages.server
@@ -1628,15 +1628,15 @@ local function teleport(jobId)
 	setServer("joining")
 	local ok2, problem = pcall(function()
 		if jobId then
-			TeleportService:TeleportToPlaceInstance(game.PlaceId, jobId, LocalPlayer)
+			__state.TeleportService:TeleportToPlaceInstance(game.PlaceId, jobId, __state.LocalPlayer)
 		else
-			TeleportService:Teleport(game.PlaceId, LocalPlayer)
+			__state.TeleportService:Teleport(game.PlaceId, __state.LocalPlayer)
 		end
 	end)
 	if not ok2 then setServer("tpFailed", tostring(problem)) end
 end
-connect(TeleportService.TeleportInitFailed, function(who, result, message)
-	if who ~= LocalPlayer then return end
+connect(__state.TeleportService.TeleportInitFailed, function(who, result, message)
+	if who ~= __state.LocalPlayer then return end
 	local text = tostring(message)
 	if result == Enum.TeleportResult.Unauthorized or text:lower():find("restricted") then
 		spare = {} -- another server of the same place would be refused too
@@ -1659,7 +1659,7 @@ local function fetchServers()
 		local url = string.format("https://games.roblox.com/v1/games/%.0f/servers/Public", game.PlaceId)
 			.. "?sortOrder=Asc&excludeFullGames=true&limit=100"
 		if cursor then url = url .. "&cursor=" .. HttpService:UrlEncode(cursor) end
-		local ok2, data = pcall(function() return HttpService:JSONDecode(game:HttpGet(url)) end)
+		local ok2, data = pcall(function() return __state.HttpService:JSONDecode(game:HttpGet(url)) end)
 		if not ok2 or type(data) ~= "table" or type(data.data) ~= "table" then
 			if #found > 0 then break end
 			local text = tostring(data)
@@ -1737,7 +1737,7 @@ do
 	local names = label(holder, 14, 8, ROW - 28, 80, 12)
 	names.TextYAlignment = Enum.TextYAlignment.Top
 	painter(function()
-		local all, shown = Players:GetPlayers(), {}
+		local all, shown = __state.Players:GetPlayers(), {}
 		for i = 1, math.min(#all, 30) do shown[i] = tostring(all[i].DisplayName) end
 		names.Text = #all .. ": " .. table.concat(shown, ", ") .. (#all > 30 and " ..." or "")
 	end)
@@ -1763,7 +1763,7 @@ end)
 local hopSection = section(serverPage, "secHop")
 action(hopSection, "rejoin", function() return T("goBtn") end, function()
 	-- Alone in a server it closes when you leave, so ask for any server instead.
-	teleport(#Players:GetPlayers() > 1 and game.JobId ~= "" and game.JobId or nil)
+	teleport(#__state.Players:GetPlayers() > 1 and game.JobId ~= "" and game.JobId or nil)
 end)
 action(hopSection, "random", function() return T("goBtn") end, function()
 	hop(function(list) return list[#list > 0 and math.random(#list) or 1] end)
@@ -1803,7 +1803,7 @@ switch(hopSection, "reload", function() return autoReload end, function()
 	local problem = autoReload and reloadProblem()
 	if problem then setServer(problem) else refresh() end
 end)
-connect(LocalPlayer.OnTeleport, function()
+connect(__state.LocalPlayer.OnTeleport, function()
 	if queued or not autoReload or reloadProblem() then return end
 	queued = pcall(queueTeleport, [[
 if not game:IsLoaded() then game.Loaded:Wait() end
@@ -1828,8 +1828,8 @@ action(look, "language", function() return T("langName") end, function()
 end)
 slider(look, "size", 85, 130, 5, function() return math.floor(userScale * 100 + 0.5) end,
 	function(v) userScale = v / 100 end, function(v) return v .. "%" end)
-slider(look, "tween", 100, 250, 10, function() return tweenSpeed end,
-	function(v) tweenSpeed = v end, function(v) return v .. "%" end)
+slider(look, "tween", 100, 250, 10, function() return __state.tweenSpeed end,
+	function(v) __state.tweenSpeed = v end, function(v) return v .. "%" end)
 action(look, "key", function() return capturing and T("press") or keyName end, function()
 	capturing = true
 	refresh()
@@ -1872,13 +1872,13 @@ action(help, "report", function() return reportDone and T("copied") or T("copy")
 end)
 action(help, "reset", function() return T("resetBtn") end, function()
 	themeName, lang, userScale, keyName = "Cyborg", "en", 1, "RightShift"
-	ringOn, ringSize, iconId, auto, capturing = false, 200, ICON_ID, false, false
+	ringOn, ringSize, iconId, auto, capturing = false, 200, __state.ICON_ID, false, false
 	hiddenNames = {}
 	misc.noclip, misc.speed, misc.jump = false, false, false
 	misc.speedValue, misc.jumpValue = 32, 80
 	bright, glowRange = 0, 0
 	shape, tint, thick, spin, hudOn = 1, 1, 2, true, false
-	tweenSpeed, autoReload = 100, true
+	__state.tweenSpeed, autoReload = 100, true
 	applyBright()
 	applyGlow()
 	restoreCollide()
@@ -1915,9 +1915,9 @@ painter(function()
 end)
 for i = 1, #__state.PAGE_IDS do connect(navs[i].Activated, function() showPage(i) end) end
 
-local dialog = button(window, 0, 0, WIDTH, HEIGHT, 16)
+local dialog = button(window, 0, 0, __state.WIDTH, __state.HEIGHT, 16)
 dialog.ZIndex, dialog.Visible, dialog.AutoButtonColor = 10, false, false
-local panel = box("Frame", dialog, WIDTH / 2 - 150, HEIGHT / 2 - 75, 300, 150, 14)
+local panel = box("Frame", dialog, __state.WIDTH / 2 - 150, __state.HEIGHT / 2 - 75, 300, 150, 14)
 outline(panel)
 local question = label(panel, 20, 20, 260, 50, 16, true)
 question.TextXAlignment = Enum.TextXAlignment.Center
@@ -1960,7 +1960,7 @@ end
 draggable(heading, window)
 draggable(brand, window)
 draggable(launcher, launcher)
-connect(UserInputService.InputChanged, function(input)
+connect(__state.UserInputService.InputChanged, function(input)
 	local moving = input.UserInputType == Enum.UserInputType.MouseMovement
 	if activeSlider and (moving or input.UserInputType == Enum.UserInputType.Touch) then
 		activeSlider.drag(input.Position.X)
@@ -1973,7 +1973,7 @@ connect(UserInputService.InputChanged, function(input)
 			startPosition.Y.Scale, startPosition.Y.Offset + d.Y)
 	end
 end)
-connect(UserInputService.InputEnded, function(input)
+connect(__state.UserInputService.InputEnded, function(input)
 	local released = input.UserInputType == Enum.UserInputType.MouseButton1
 		or input.UserInputType == Enum.UserInputType.Touch
 	if activeSlider and released then
@@ -1992,7 +1992,7 @@ end)
 connect(minimize.Activated, function() window.Visible = false end)
 connect(close.Activated, function() dialog.Visible = true end)
 connect(noButton.Activated, function() dialog.Visible = false end)
-connect(UserInputService.InputBegan, function(input, processed)
+connect(__state.UserInputService.InputBegan, function(input, processed)
 	if capturing then
 		if input.UserInputType == Enum.UserInputType.Keyboard then
 			capturing, keyName = false, input.KeyCode.Name
@@ -2004,7 +2004,7 @@ connect(UserInputService.InputBegan, function(input, processed)
 end)
 
 local frames, elapsed = 0, 0
-connect(RunService.RenderStepped, function(dt)
+connect(__state.RunService.RenderStepped, function(dt)
 	frames, elapsed = frames + 1, elapsed + dt
 	if elapsed < 0.5 then return end
 	local rate = frames / elapsed
@@ -2012,13 +2012,13 @@ connect(RunService.RenderStepped, function(dt)
 	local shown = math.floor(rate + 0.5)
 	fpsValue.Text = tostring(shown)
 	if hudOn then
-		local ok3, ping = pcall(function() return LocalPlayer:GetNetworkPing() end)
+		local ok3, ping = pcall(function() return __state.LocalPlayer:GetNetworkPing() end)
 		hud.Text = "FPS " .. shown .. " | " .. (ok3 and math.floor(ping * 2000 + 0.5) or "?") .. " ms"
 	end
 	if listDirty and page == 2 and window.Visible then rebuildList() end
 	lowSamples = (auto and rate < 30) and lowSamples + 1 or 0
 	local level = currentLevel()
-	if lowSamples >= 12 and level and level < MAXLEVEL then
+	if lowSamples >= 12 and level and level < __state.MAXLEVEL then
 		lowSamples = 0
 		setPreset(level + 1)
 		applyFlags()
@@ -2032,7 +2032,7 @@ local function unload()
 	bright, glowRange = 0, 0
 	applyBright()
 	applyGlow()
-	if black then pcall(function() RunService:Set3dRenderingEnabled(true) end) end
+	if black then pcall(function() __state.RunService:Set3dRenderingEnabled(true) end) end
 	if rangeDisc then rangeDisc:Destroy() rangeDisc = nil end
 	if aimLine then aimLine:Destroy() end
 	if waterPlatform then waterPlatform:Destroy() waterPlatform = nil end
@@ -2049,7 +2049,7 @@ local function unload()
 	generation = generation + 1
 	updateGlobals()
 	for obj in pairs(saved) do
-		if obj ~= Lighting and obj ~= Terrain then update(obj) end
+		if obj ~= __state.Lighting and obj ~= __state.Terrain then update(obj) end
 	end
 	ringGui:Destroy()
 end
@@ -2066,7 +2066,7 @@ local function intro()
         AnimationModule.Play(gui, {
             Duration = 2.4,
             LoadingText = __state.TEXT[lang].loading,
-            Icon = ICON_ID ~= 0 and ("rbxassetid://" .. ICON_ID) or "",
+            Icon = __state.ICON_ID ~= 0 and ("rbxassetid://" .. ICON_ID) or "",
             OnComplete = function()
                 launcher.Visible = true
                 openWindow()
