@@ -63,7 +63,7 @@ __state.TEXT = {
 	en = {
 		title = "FPS Boost", on = "ON", offword = "OFF", langName = "English",
 		tabs = { "Boost", "Effects", "Switches", "PvP", "Player", "Server", "Settings" },
-		help = { "Pick one speed mode", "Hide skill effects you don't want", "Turn single things off",
+		["help"] = { "Pick one speed mode", "Hide skill effects you don't want", "Turn single things off",
 			"Crosshair and your own stats", "Movement and lighting", "Rejoin, hop or join by id", "Look, language and help" },
 		modes = { [0] = "Off", "Light", "Medium", "Fast" },
 		info = { [0] = "Original graphics", "Gray world, blank sky, no screen effects",
