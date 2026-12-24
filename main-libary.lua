@@ -1736,7 +1736,7 @@ do
 	local idText = label(holder, 14, 6, __state.ROW - 28, 24, 12)
 	idText.Font, idText.Text = Enum.Font.Code, game.JobId ~= "" and game.JobId or "-"
 	local about = label(holder, 14, 34, __state.ROW - 28, 20, 11, false, true)
-	painter(function() about.Text = T(__state.serverStatus) .. serverDetail end)
+	painter(function() about.Text = T(__state.serverStatus) .. tostring(__state.serverDetail or "") end)
 end
 
 -- A plain list inside the menu, like the game's own leaderboard.
