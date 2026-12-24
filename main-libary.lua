@@ -292,8 +292,8 @@ local function ownerOf(obj)
 	while node and node ~= workspace do
 		if node:IsA("Accessory") then inAccessory = true end
 		if node:IsA("Model") then
-			local __state.player = __state.Players:GetPlayerFromCharacter(node)
-			if __state.player then return __state.player, inAccessory end
+			local player = __state.Players:GetPlayerFromCharacter(node)
+			if player then return player, inAccessory end
 		end
 		node = node.Parent
 	end
@@ -1741,9 +1741,9 @@ do
 	local names = label(holder, 14, 8, __state.ROW - 28, 80, 12)
 	names.TextYAlignment = Enum.TextYAlignment.Top
 	painter(function()
-		local __state.all, shown = __state.Players:GetPlayers(), {}
-		for i = 1, math.min(#__state.all, 30) do shown[i] = tostring(__state.all[i].DisplayName) end
-		names.Text = #__state.all .. ": " .. table.concat(shown, ", ") .. (#__state.all > 30 and " ..." or "")
+		local all, shown = __state.Players:GetPlayers(), {}
+		for i = 1, math.min(#all, 30) do shown[i] = tostring(all[i].DisplayName) end
+		names.Text = #all .. ": " .. table.concat(shown, ", ") .. (#all > 30 and " ..." or "")
 	end)
 end
 
