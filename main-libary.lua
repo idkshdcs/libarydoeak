@@ -63,7 +63,7 @@ __state.TEXT = {
 	en = {
 		title = "FPS Boost", on = "ON", offword = "OFF", langName = "English",
 		tabs = { "Boost", "Effects", "Switches", "PvP", "Player", "Server", "Settings" },
-		__state.help = { "Pick one speed mode", "Hide skill effects you don't want", "Turn single things off",
+		help = { "Pick one speed mode", "Hide skill effects you don't want", "Turn single things off",
 			"Crosshair and your own stats", "Movement and lighting", "Rejoin, hop or join by id", "Look, language and help" },
 		modes = { [0] = "Off", "Light", "Medium", "Fast" },
 		info = { [0] = "Original graphics", "Gray world, blank sky, no screen effects",
@@ -74,12 +74,12 @@ __state.TEXT = {
 		run = "Apply", scanBtn = "Scan", confirm = "Tap again", deleteBtn = "Delete", hideAllBtn = "Hide all",
 		showAllBtn = "Show all", hideBtn = "Hide", hiddenBtn = "Hidden", selectAllBtn = "Select all",
 		press = "Press a key", copy = "Copy", copied = "Copied", resetBtn = "Reset", iconHint = "Icon id or link",
-		__state.attackRange = { "Attack range" }, autoAttack = { "Auto-attack entities", "Activates your equipped Tool when eligible humanoid targets are inside the yellow zone" },
+		attackRange = { "Attack range" }, autoAttack = { "Auto-attack entities", "Activates your equipped Tool when eligible humanoid targets are inside the yellow zone" },
 		autoAim = { "Auto-aim", "Softly guides the camera toward the selected target" }, autoLock = { "Auto-lock", "Snaps the camera toward the nearest player" },
 		walkWater = { "Walk on water", "Creates a temporary local platform beneath your character" }, removeLava = { "Remove lava", "Locally hides and disables parts identified as lava" },
 		teleportSpeed = { "Teleport tween speed" }, secTeleport = "Teleport movement",
 		secThis = "This server", reload = { "Reload after teleport", "Needs FPSBoost.lua in the workspace folder" },
-		noFile = "Save this script as FPSBoost.lua in the workspace folder", tween = { "Menu animation speed" }, secList = "Players here", __state.follow = { "Follow the mouse", "Off keeps it at screen center" },
+		noFile = "Save this script as FPSBoost.lua in the workspace folder", tween = { "Menu animation speed" }, secList = "Players here", follow = { "Follow the mouse", "Off keeps it at screen center" },
 		gameName = { "Game" }, restricted = "Roblox blocked this teleport (773): the place is restricted", secJoin = "Join by id", secHop = "Server hop", joinBtn = "Join", goBtn = "Go",
 		idHint = "Paste JobId here", searching = "Searching...", joining = "Joining...", badId = "That is not a JobId",
 		noServer = "No matching server found", limited = "Roblox is rate limiting, wait a minute",
@@ -92,9 +92,9 @@ __state.TEXT = {
 		secQuick = "Quick pick", secLight = "Sky and lighting", secFx = "Effects and motion",
 		secWorld = "Map detail", secPlayers = "Other players", secCross = "Crosshair", secInfo = "Match tools",
 		secMove = "Movement", secView = "Your view", secLook = "Appearance", secHelp = "Help",
-		fpsNow = { "Current FPS", "Updates twice a second" }, __state.cap = { "FPS cap" },
-		__state.auto = { "Auto boost", "Raises the mode when FPS stays low" },
-		__state.black = { "Black screen (AFK)", "Stops 3D drawing while you're away" },
+		fpsNow = { "Current FPS", "Updates twice a second" }, cap = { "FPS cap" },
+		auto = { "Auto boost", "Raises the mode when FPS stays low" },
+		black = { "Black screen (AFK)", "Stops 3D drawing while you're away" },
 		rescan = { "Scan again", "Use a skill first, then scan" }, hideAll = { "Hide every effect", "Hides all effects in the list" },
 		showAll = { "Show hidden effects", "Brings hidden effects back" },
 		delete = { "Delete effects", "Permanent until you rejoin" }, none = { "No effects yet", "Use a skill, then scan again" },
@@ -106,13 +106,13 @@ __state.TEXT = {
 		decor = { "No decorations", "Hides non-solid scenery" }, guis = { "No map labels", "Hides signs and floating text" },
 		quality = { "Lowest quality", "Asks Roblox for minimum detail" }, accessories = { "No accessories", "Hides others' accessories" },
 		players = { "Hide players", "Makes other characters invisible" },
-		__state.ring = { "Show crosshair", "A screen marker only, it does not aim" }, __state.shape = { "Shape", "Tap to change" },
-		__state.tint = { "Color", "Tap to change" }, __state.ringSize = { "Crosshair size" }, __state.thick = { "Line thickness" },
-		__state.spin = { "Spin", "Rotates the Cyber shape" }, __state.hud = { "FPS and ping panel", "Shows your own numbers" },
+		ring = { "Show crosshair", "A screen marker only, it does not aim" }, shape = { "Shape", "Tap to change" },
+		tint = { "Color", "Tap to change" }, ringSize = { "Crosshair size" }, thick = { "Line thickness" },
+		spin = { "Spin", "Rotates the Cyber shape" }, hud = { "FPS and ping panel", "Shows your own numbers" },
 		pvpFast = { "Fast mode for PvP", "Highest speed mode, stays on" },
 		speed = { "Custom speed", "Some games reset or block this" }, speedValue = { "Speed" },
 		jump = { "Custom jump", "Some games reset or block this" }, jumpValue = { "Jump power" },
-		noclip = { "No-clip", "Walk through walls" }, __state.bright = { "Brightness" }, __state.glow = { "Light radius around you" },
+		noclip = { "No-clip", "Walk through walls" }, bright = { "Brightness" }, glow = { "Light radius around you" },
 		theme = { "Theme", "Tap to change colors" }, language = { "Language", "English or Vietnamese" },
 		size = { "Menu size" }, key = { "Hide key", "Hides or shows the menu" }, icon = { "Icon", "Paste an asset id" },
 		report = { "Bug report", "Copies errors and executor info" }, reset = { "Reset settings", "Locked modes stay on" },
@@ -120,7 +120,7 @@ __state.TEXT = {
 	vn = {
 		title = "Tăng FPS", on = "BẬT", offword = "TẮT", langName = "Tiếng Việt",
 		tabs = { "Tăng tốc", "Hiệu ứng", "Công tắc", "PvP", "Nhân vật", "Máy chủ", "Cài đặt" },
-		__state.help = { "Chọn một mức tăng tốc", "Ẩn hiệu ứng chiêu không muốn", "Tắt riêng từng thứ",
+		help = { "Chọn một mức tăng tốc", "Ẩn hiệu ứng chiêu không muốn", "Tắt riêng từng thứ",
 			"Tâm ngắm và chỉ số của bạn", "Di chuyển và ánh sáng", "Vào lại, đổi hoặc nhập id", "Giao diện, ngôn ngữ, trợ giúp" },
 		modes = { [0] = "Tắt", "Nhẹ", "Vừa", "Nhanh" },
 		info = { [0] = "Đồ họa gốc", "Trắng đen, xóa trời, tắt hiệu ứng màn hình",
@@ -131,12 +131,12 @@ __state.TEXT = {
 		run = "Áp dụng", scanBtn = "Quét", confirm = "Bấm lại", deleteBtn = "Xóa", hideAllBtn = "Ẩn hết",
 		showAllBtn = "Hiện hết", hideBtn = "Ẩn", hiddenBtn = "Đã ẩn", selectAllBtn = "Chọn tất cả",
 		press = "Nhấn phím", copy = "Sao chép", copied = "Đã chép", resetBtn = "Đặt lại", iconHint = "ID hoặc link",
-		__state.attackRange = { "Tầm đánh" }, autoAttack = { "Tự động tấn công thực thể", "Kích hoạt Tool đang cầm khi mục tiêu hợp lệ ở trong vùng vàng" },
+		attackRange = { "Tầm đánh" }, autoAttack = { "Tự động tấn công thực thể", "Kích hoạt Tool đang cầm khi mục tiêu hợp lệ ở trong vùng vàng" },
 		autoAim = { "Tự động ngắm", "Điều hướng camera mượt về mục tiêu đã chọn" }, autoLock = { "Khóa mục tiêu", "Khóa camera vào người chơi gần nhất" },
 		walkWater = { "Đi trên mặt nước", "Tạo sàn cục bộ tạm thời dưới nhân vật" }, removeLava = { "Xóa dung nham", "Ẩn và vô hiệu hóa các phần được nhận diện là dung nham" },
 		teleportSpeed = { "Tốc độ tween dịch chuyển" }, secTeleport = "Di chuyển dịch chuyển",
 		secThis = "Máy chủ này", reload = { "Tự chạy lại khi đổi máy chủ", "Cần FPSBoost.lua trong thư mục workspace" },
-		noFile = "Lưu script tên FPSBoost.lua vào thư mục workspace", tween = { "Tốc độ hiệu ứng menu" }, secList = "Người chơi ở đây", __state.follow = { "Theo chuột", "Tắt thì nằm giữa màn hình" },
+		noFile = "Lưu script tên FPSBoost.lua vào thư mục workspace", tween = { "Tốc độ hiệu ứng menu" }, secList = "Người chơi ở đây", follow = { "Theo chuột", "Tắt thì nằm giữa màn hình" },
 		gameName = { "Trò chơi" }, restricted = "Roblox chặn dịch chuyển (773): nơi này bị hạn chế", secJoin = "Vào bằng id", secHop = "Đổi máy chủ", joinBtn = "Vào", goBtn = "Đi",
 		idHint = "Dán JobId vào đây", searching = "Đang tìm...", joining = "Đang vào...", badId = "JobId không hợp lệ",
 		noServer = "Không tìm thấy máy chủ phù hợp", limited = "Roblox giới hạn, đợi một phút",
@@ -149,9 +149,9 @@ __state.TEXT = {
 		secQuick = "Chọn nhanh", secLight = "Bầu trời và ánh sáng", secFx = "Hiệu ứng và chuyển động",
 		secWorld = "Chi tiết bản đồ", secPlayers = "Người chơi khác", secCross = "Tâm ngắm", secInfo = "Khi thi đấu",
 		secMove = "Di chuyển", secView = "Góc nhìn của bạn", secLook = "Giao diện", secHelp = "Trợ giúp",
-		fpsNow = { "FPS hiện tại", "Cập nhật hai lần mỗi giây" }, __state.cap = { "Giới hạn FPS" },
-		__state.auto = { "Tự tăng tốc", "Tăng mức khi FPS thấp lâu" },
-		__state.black = { "Màn hình đen (AFK)", "Ngừng vẽ 3D khi bạn vắng mặt" },
+		fpsNow = { "FPS hiện tại", "Cập nhật hai lần mỗi giây" }, cap = { "Giới hạn FPS" },
+		auto = { "Tự tăng tốc", "Tăng mức khi FPS thấp lâu" },
+		black = { "Màn hình đen (AFK)", "Ngừng vẽ 3D khi bạn vắng mặt" },
 		rescan = { "Quét lại", "Dùng chiêu trước rồi quét" }, hideAll = { "Ẩn mọi hiệu ứng", "Ẩn tất cả trong danh sách" },
 		showAll = { "Hiện hiệu ứng đã ẩn", "Đưa hiệu ứng trở lại" },
 		delete = { "Xóa hiệu ứng", "Mất đến khi vào lại" }, none = { "Chưa có hiệu ứng", "Dùng chiêu rồi quét lại" },
@@ -163,13 +163,13 @@ __state.TEXT = {
 		decor = { "Tắt trang trí", "Ẩn cảnh vật xuyên được" }, guis = { "Tắt chữ trong map", "Ẩn bảng và chữ nổi" },
 		quality = { "Đồ họa thấp nhất", "Yêu cầu Roblox giảm chi tiết" }, accessories = { "Tắt phụ kiện", "Ẩn phụ kiện người khác" },
 		players = { "Ẩn người chơi", "Làm nhân vật khác vô hình" },
-		__state.ring = { "Hiện tâm ngắm", "Chỉ là dấu trên màn hình, không tự ngắm" }, __state.shape = { "Kiểu", "Bấm để đổi" },
-		__state.tint = { "Màu", "Bấm để đổi" }, __state.ringSize = { "Cỡ tâm ngắm" }, __state.thick = { "Độ dày nét" },
-		__state.spin = { "Xoay", "Xoay kiểu Cyber" }, __state.hud = { "Bảng FPS và ping", "Chỉ số của chính bạn" },
+		ring = { "Hiện tâm ngắm", "Chỉ là dấu trên màn hình, không tự ngắm" }, shape = { "Kiểu", "Bấm để đổi" },
+		tint = { "Màu", "Bấm để đổi" }, ringSize = { "Cỡ tâm ngắm" }, thick = { "Độ dày nét" },
+		spin = { "Xoay", "Xoay kiểu Cyber" }, hud = { "Bảng FPS và ping", "Chỉ số của chính bạn" },
 		pvpFast = { "Chế độ nhanh cho PvP", "Mức cao nhất, giữ luôn" },
 		speed = { "Tốc độ tùy chỉnh", "Một số game sẽ chặn" }, speedValue = { "Tốc độ" },
 		jump = { "Lực nhảy tùy chỉnh", "Một số game sẽ chặn" }, jumpValue = { "Lực nhảy" },
-		noclip = { "Xuyên tường", "Đi xuyên qua tường" }, __state.bright = { "Độ sáng" }, __state.glow = { "Bán kính đèn quanh bạn" },
+		noclip = { "Xuyên tường", "Đi xuyên qua tường" }, bright = { "Độ sáng" }, glow = { "Bán kính đèn quanh bạn" },
 		theme = { "Giao diện", "Bấm để đổi màu" }, language = { "Ngôn ngữ", "Tiếng Anh hoặc Việt" },
 		size = { "Cỡ menu" }, key = { "Phím ẩn", "Ẩn hoặc hiện menu" }, icon = { "Biểu tượng", "Dán asset id" },
 		report = { "Báo lỗi", "Chép lỗi và thông tin executor" }, reset = { "Đặt lại cài đặt", "Mức đã khóa vẫn giữ" },
@@ -178,8 +178,7 @@ __state.TEXT = {
 
 ---------------------------------------------------------------- state
 __state.parentGui = nil
-local ok
-ok, __state.hui = pcall(function() return gethui() end)
+local ok, __state.hui = pcall(function() return gethui() end)
 if ok and typeof(__state.hui) == "Instance" then __state.parentGui = __state.hui
 else __state.parentGui = __state.LocalPlayer:WaitForChild("PlayerGui") end
 __state.VERSION = 23
@@ -247,8 +246,8 @@ local function saveConfig()
 		local names = {}
 		for name in pairs(__state.hiddenNames) do table.insert(names, name) end
 		writefile(__state.CONFIG, __state.HttpService:JSONEncode({
-			theme = __state.themeName, reload = __state.autoReload, tween = __state.tweenSpeed, __state.lang = __state.lang, scale = __state.userScale, key = __state.keyName, __state.auto = __state.auto,
-			hidden = names, __state.ring = __state.ringOn, __state.ringSize = __state.ringSize,
+			theme = __state.themeName, reload = __state.autoReload, tween = __state.tweenSpeed, lang = __state.lang, scale = __state.userScale, key = __state.keyName, auto = __state.auto,
+			hidden = names, ring = __state.ringOn, ringSize = __state.ringSize,
 			icon = __state.iconId > 0 and __state.iconId or nil,
 		}))
 	end)
@@ -747,13 +746,13 @@ __state.PAGE_IDS = { "boost", "effects", "switches", "pvp", "player", "server", 
 -- Icons are built from frames on a 20x20 grid: no emoji, no image assets.
 -- Each piece is { x, y, width, height, rotation, rounded, hollow } with x and y at its centre.
 __state.SHAPE_ICONS = {
-	__state.boost = { { 11, 6, 4, 11, 30 }, { 10, 10, 9, 3, 0 }, { 9, 14, 4, 11, 30 } },
-	__state.effects = { { 9, 11, 3, 16, 0, true }, { 9, 11, 16, 3, 0, true }, { 9, 11, 6, 6, 45 }, { 16, 4, 4, 4, 45 } },
-	__state.switches = { { 10, 5, 18, 8, 0, true, true }, { 14, 5, 4, 4, 0, true },
+	boost = { { 11, 6, 4, 11, 30 }, { 10, 10, 9, 3, 0 }, { 9, 14, 4, 11, 30 } },
+	effects = { { 9, 11, 3, 16, 0, true }, { 9, 11, 16, 3, 0, true }, { 9, 11, 6, 6, 45 }, { 16, 4, 4, 4, 45 } },
+	switches = { { 10, 5, 18, 8, 0, true, true }, { 14, 5, 4, 4, 0, true },
 		{ 10, 15, 18, 8, 0, true, true }, { 6, 15, 4, 4, 0, true } },
-	__state.pvp = { { 10, 10, 13, 13, 0, true, true }, { 10, 2, 2, 5 }, { 10, 18, 2, 5 }, { 2, 10, 5, 2 },
+	pvp = { { 10, 10, 13, 13, 0, true, true }, { 10, 2, 2, 5 }, { 10, 18, 2, 5 }, { 2, 10, 5, 2 },
 		{ 18, 10, 5, 2 }, { 10, 10, 3, 3, 0, true } },
-	__state.player = { { 10, 5, 8, 8, 0, true }, { 10, 15, 16, 8, 0, true } },
+	player = { { 10, 5, 8, 8, 0, true }, { 10, 15, 16, 8, 0, true } },
 	server = { { 10, 4, 18, 6, 0, false, true }, { 10, 10, 18, 6, 0, false, true },
 		{ 10, 16, 18, 6, 0, false, true }, { 5, 4, 2, 2 }, { 5, 10, 2, 2 }, { 5, 16, 2, 2 } },
 	settings = { { 10, 4, 18, 2 }, { 10, 10, 18, 2 }, { 10, 16, 18, 2 }, { 13, 4, 5, 5, 0, true },
@@ -811,7 +810,7 @@ local function section(p, key)
 	local card = box("Frame", p.frame, 1, p.y + 22, __state.ROW, 0, 12)
 	outline(card)
 	painter(function() card.BackgroundColor3 = colors().card end)
-	return { __state.page = p, card = card, top = p.y + 22, h = 0 }
+	return { page = p, card = card, top = p.y + 22, h = 0 }
 end
 local function grow(sec, height)
 	sec.h = sec.h + height
