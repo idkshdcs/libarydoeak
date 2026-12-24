@@ -1043,7 +1043,7 @@ do
 	local about = label(holder, 14, 72, __state.ROW - 28, 28, 11, false, true)
 	painter(function()
 		local level = currentLevel()
-		about.Text = (level and T("info")[level] or T("customMix")) .. "\n" .. T(__state.statusKind) .. statusValue
+		about.Text = (level and T("info")[level] or T("customMix")) .. "\n" .. T(__state.statusKind) .. __state.statusValue
 	end)
 end
 __state.perf = section(__state.boost, "secPerf")
@@ -1251,7 +1251,7 @@ do
 	__state.rangeDisc.CanTouch = false
 	__state.rangeDisc.CanQuery = false
 	__state.rangeDisc.Material = Enum.Material.Neon
-	__state.rangeDisc.Transparency = 0.88
+	__state.rangeDisc.Transparency = __state.autoAttackEnabled and 0.88 or 1
 	__state.rangeDisc.Color = __state.YELLOW
 	__state.rangeDisc.Size = Vector3.new(0.12, __state.attackRange * 2, __state.attackRange * 2)
 	__state.rangeDisc.Parent = workspace
