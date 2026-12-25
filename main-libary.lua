@@ -536,26 +536,28 @@ local function updateGlobals()
 	end)
 end
 
-local function allObjects()
-	local list = workspace:GetDescendants()
-	for _, obj in ipairs(__state.Lighting:GetDescendants()) do table.insert(list, obj) end
-	return list
-end
-
+-- Process each container directly: avoid allocating a second table containing
+-- every Workspace + Lighting descendant during large effect sweeps.
 local function sweep(visit, onDone)
 	__state.generation = __state.generation + 1
 	local mine = __state.generation
 	task.spawn(function()
 		updateGlobals()
-		local started = os.clock()
-		for i, obj in ipairs(allObjects()) do
-			if mine ~= __state.generation then return end
-			if obj ~= __state.Terrain then visit(obj) end
-			if i % 64 == 0 and os.clock() - started > __state.BUDGET then
-				task.wait()
-				started = os.clock()
+		local processed, started = 0, os.clock()
+		local function process(container)
+			for _, obj in ipairs(container:GetDescendants()) do
+				if mine ~= __state.generation then return false end
+				if obj ~= __state.Terrain then visit(obj) end
+				processed = processed + 1
+				if processed % 64 == 0 and os.clock() - started >= __state.BUDGET then
+					task.wait()
+					started = os.clock()
+				end
 			end
+			return true
 		end
+		if not process(workspace) then return end
+		if not process(__state.Lighting) then return end
 		if mine == __state.generation and onDone then onDone() end
 	end)
 end
@@ -1619,9 +1621,9 @@ local function applyMovement()
 		if h.JumpPower ~= __state.misc.jumpValue then h.JumpPower = __state.misc.jumpValue end
 	end
 end
-connect(__state.RunService.Stepped, applyMovement)
+-- Heartbeat is sufficient for character property maintenance; avoid three
+-- redundant callbacks per frame.
 connect(__state.RunService.Heartbeat, applyMovement)
-connect(__state.RunService.RenderStepped, applyMovement)
 
 ---------------------------------------------------------------- Server page
 __state.serverPage = __state.pages.server
