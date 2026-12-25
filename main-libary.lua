@@ -1263,16 +1263,28 @@ do
 	__state.rangeDisc.Color = __state.YELLOW
 	__state.rangeDisc.Size = Vector3.new(0.12, __state.attackRange * 2, __state.attackRange * 2)
 	__state.rangeDisc.Parent = workspace
-	connect(__state.RunService.RenderStepped, function()
+	local updateElapsed = 0
+	connect(__state.RunService.Heartbeat, function(dt)
+		if not __state.rangeVisible then
+			__state.rangeDisc.Transparency = 1
+			return
+		end
+
+		updateElapsed = updateElapsed + dt
+		if updateElapsed < 0.1 then return end
+		updateElapsed = 0
+
 		local character = __state.LocalPlayer.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
-		if root then
-			__state.rangeDisc.Size = Vector3.new(0.12, __state.attackRange * 2, __state.attackRange * 2)
-			__state.rangeDisc.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.8, 0)) * CFrame.Angles(0, 0, math.rad(90))
-			__state.rangeDisc.Transparency = __state.autoAttackEnabled and 0.88 or 1
-		else
+		if not root then
 			__state.rangeDisc.Transparency = 1
+			return
 		end
+
+		__state.rangeDisc.Size = Vector3.new(0.12, __state.attackRange * 2, __state.attackRange * 2)
+		__state.rangeDisc.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.8, 0))
+			* CFrame.Angles(0, 0, math.rad(90))
+		__state.rangeDisc.Transparency = 0.88
 	end)
 end
 
@@ -2097,186 +2109,3 @@ revealKey.Activated:Connect(function()
 	keyInput.TextTransparency = keyVisible and 0 or 1
 	revealKey.Text = keyVisible and "HIDE" or "SHOW"
 end)
-
-local checkKey = Instance.new("TextButton")
-checkKey.Position = UDim2.fromOffset(22, 150)
-checkKey.Size = UDim2.new(1, -44, 0, 42)
-checkKey.BackgroundColor3 = Color3.fromRGB(0, 190, 215)
-checkKey.BorderSizePixel = 0
-checkKey.Font = Enum.Font.GothamBold
-checkKey.Text = "VERIFY KEY"
-checkKey.TextColor3 = Color3.fromRGB(2, 14, 20)
-checkKey.TextSize = 13
-checkKey.AutoButtonColor = true
-checkKey.Parent = panel
-Instance.new("UICorner", checkKey).CornerRadius = UDim.new(0, 9)
-
-local keyStatus = Instance.new("TextLabel")
-keyStatus.BackgroundTransparency = 1
-keyStatus.Position = UDim2.fromOffset(22, 199)
-keyStatus.Size = UDim2.new(1, -44, 0, 28)
-keyStatus.Font = Enum.Font.Gotham
-keyStatus.Text = "Waiting for key..."
-keyStatus.TextColor3 = Color3.fromRGB(150, 170, 188)
-keyStatus.TextSize = 11
-keyStatus.TextXAlignment = Enum.TextXAlignment.Left
-keyStatus.Parent = panel
-
-local noticeSerial = 0
-local function showKeyNotification(success, heading, detail)
-	noticeSerial += 1
-	local thisNotice = noticeSerial
-	local existing = playerGui:FindFirstChild("CuteBoostKeyNotice")
-	if existing then existing:Destroy() end
-
-	local noticeGui = Instance.new("ScreenGui")
-	noticeGui.Name = "CuteBoostKeyNotice"
-	noticeGui.ResetOnSpawn = false
-	noticeGui.IgnoreGuiInset = true
-	noticeGui.DisplayOrder = 10001
-	noticeGui.Parent = playerGui
-
-	local card = Instance.new("Frame")
-	card.AnchorPoint = Vector2.new(0.5, 0)
-	card.Position = UDim2.new(0.5, 0, 0, -112)
-	card.Size = UDim2.new(0.92, 0, 0, 94)
-	card.BackgroundColor3 = Color3.fromRGB(13, 23, 35)
-	card.BorderSizePixel = 0
-	card.Parent = noticeGui
-	local widthLimit = Instance.new("UISizeConstraint")
-	widthLimit.MaxSize = Vector2.new(390, 94)
-	widthLimit.MinSize = Vector2.new(250, 94)
-	widthLimit.Parent = card
-	Instance.new("UICorner", card).CornerRadius = UDim.new(0, 12)
-	local stroke = Instance.new("UIStroke")
-	stroke.Color = success and Color3.fromRGB(74, 220, 145) or Color3.fromRGB(245, 94, 94)
-	stroke.Transparency = 0.25
-	stroke.Thickness = 1.3
-	stroke.Parent = card
-
-	local statusDot = Instance.new("Frame")
-	statusDot.Position = UDim2.fromOffset(14, 17)
-	statusDot.Size = UDim2.fromOffset(9, 9)
-	statusDot.BackgroundColor3 = success and Color3.fromRGB(74, 220, 145) or Color3.fromRGB(245, 94, 94)
-	statusDot.BorderSizePixel = 0
-	statusDot.Parent = card
-	Instance.new("UICorner", statusDot).CornerRadius = UDim.new(1, 0)
-
-	local headingLabel = Instance.new("TextLabel")
-	headingLabel.BackgroundTransparency = 1
-	headingLabel.Position = UDim2.fromOffset(31, 10)
-	headingLabel.Size = UDim2.new(1, -45, 0, 25)
-	headingLabel.Font = Enum.Font.GothamBold
-	headingLabel.Text = heading
-	headingLabel.TextColor3 = success and Color3.fromRGB(110, 238, 165) or Color3.fromRGB(255, 125, 125)
-	headingLabel.TextSize = 14
-	headingLabel.TextXAlignment = Enum.TextXAlignment.Left
-	headingLabel.Parent = card
-
-	local detailLabel = Instance.new("TextLabel")
-	detailLabel.BackgroundTransparency = 1
-	detailLabel.Position = UDim2.fromOffset(14, 37)
-	detailLabel.Size = UDim2.new(1, -28, 0, 18)
-	detailLabel.Font = Enum.Font.Gotham
-	detailLabel.Text = detail or ""
-	detailLabel.TextColor3 = Color3.fromRGB(190, 205, 218)
-	detailLabel.TextSize = 11
-	detailLabel.TextXAlignment = Enum.TextXAlignment.Left
-	detailLabel.Parent = card
-
-	local countdown = Instance.new("TextLabel")
-	countdown.BackgroundTransparency = 1
-	countdown.Position = UDim2.fromOffset(14, 58)
-	countdown.Size = UDim2.new(1, -28, 0, 17)
-	countdown.Font = Enum.Font.Gotham
-	countdown.Text = "Closing in 3.0s"
-	countdown.TextColor3 = Color3.fromRGB(145, 165, 183)
-	countdown.TextSize = 10
-	countdown.TextXAlignment = Enum.TextXAlignment.Left
-	countdown.Parent = card
-
-	local track = Instance.new("Frame")
-	track.Position = UDim2.new(0, 14, 1, -8)
-	track.Size = UDim2.new(1, -28, 0, 3)
-	track.BackgroundColor3 = Color3.fromRGB(43, 58, 72)
-	track.BorderSizePixel = 0
-	track.Parent = card
-	Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
-	local fill = Instance.new("Frame")
-	fill.Size = UDim2.fromScale(1, 1)
-	fill.BackgroundColor3 = success and Color3.fromRGB(74, 220, 145) or Color3.fromRGB(245, 94, 94)
-	fill.BorderSizePixel = 0
-	fill.Parent = track
-	Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
-
-	gateTweenService:Create(card, TweenInfo.new(0.28, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
-		Position = UDim2.new(0.5, 0, 0, 22)
-	}):Play()
-	gateTweenService:Create(fill, TweenInfo.new(NOTIFICATION_SECONDS, Enum.EasingStyle.Linear), {
-		Size = UDim2.new(0, 0, 1, 0)
-	}):Play()
-
-	task.spawn(function()
-		local startedAt = os.clock()
-		while noticeGui.Parent and noticeSerial == thisNotice do
-			local remaining = math.max(0, NOTIFICATION_SECONDS - (os.clock() - startedAt))
-			countdown.Text = string.format("Closing in %.1fs", remaining)
-			if remaining <= 0 then break end
-			task.wait(0.1)
-		end
-		if noticeGui.Parent and noticeSerial == thisNotice then
-			gateTweenService:Create(card, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
-				Position = UDim2.new(0.5, 0, 0, -112)
-			}):Play()
-			task.wait(0.22)
-			if noticeGui.Parent and noticeSerial == thisNotice then noticeGui:Destroy() end
-		end
-	end)
-end
-
-local started = false
-local failedAttempts = 0
-local checking = false
-local function checkEnteredKey()
-	if started or checking then return end
-	checking = true
-	local entered = (keyInput.Text or ""):match("^%s*(.-)%s*$")
-	if entered == ACCESS_KEY then
-		started = true
-		checkKey.Text = "INITIALIZING..."
-		checkKey.AutoButtonColor = false
-		checkKey.BackgroundColor3 = Color3.fromRGB(48, 166, 125)
-		keyStatus.TextColor3 = Color3.fromRGB(100, 235, 150)
-		keyStatus.Text = "Key accepted. Initializing interface..."
-		gateGui:Destroy()
-		local callOk, loaded = pcall(runMain)
-		local ok = callOk and loaded == true
-		showKeyNotification(ok, ok and "ACCESS GRANTED" or "INITIALIZATION FAILED", ok and "FPS Boost interface enabled." or "The script encountered an error while loading.")
-	else
-		failedAttempts += 1
-		keyInput.Text = ""
-		keyStatus.TextColor3 = Color3.fromRGB(255, 115, 115)
-		keyStatus.Text = string.format("Incorrect key. Attempt %d.", failedAttempts)
-		showKeyNotification(false, "ACCESS DENIED", "The key was not recognized. Check it and try again.")
-		if failedAttempts % 5 == 0 then
-			checkKey.Active = false
-			checkKey.AutoButtonColor = false
-			for seconds = 5, 1, -1 do
-				if not gateGui.Parent then break end
-				checkKey.Text = "WAIT " .. seconds .. "s"
-				task.wait(1)
-			end
-			if gateGui.Parent then
-				checkKey.Text = "VERIFY KEY"
-				checkKey.Active = true
-				checkKey.AutoButtonColor = true
-			end
-		end
-	end
-	checking = false
-end
-checkKey.Activated:Connect(checkEnteredKey)
-keyInput.FocusLost:Connect(function(enterPressed)
-	if enterPressed then checkEnteredKey() end
-end)
-print("error?")
