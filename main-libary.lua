@@ -74,8 +74,8 @@ __state.TEXT = {
 		run = "Apply", scanBtn = "Scan", confirm = "Tap again", deleteBtn = "Delete", hideAllBtn = "Hide all",
 		showAllBtn = "Show all", hideBtn = "Hide", hiddenBtn = "Hidden", selectAllBtn = "Select all",
 		press = "Press a key", copy = "Copy", copied = "Copied", resetBtn = "Reset", iconHint = "Icon id or link",
-		attackRange = { "Attack range" }, autoAttack = { "Auto-attack entities", "Activates your equipped Tool when eligible humanoid targets are inside the yellow zone" },
-		autoAim = { "Auto-aim", "Softly guides the camera toward the selected target" }, autoLock = { "Auto-lock", "Snaps the camera toward the nearest player" },
+		attackRange = { "Visual range", "Size of the local range indicator" }, autoAttack = { "Show range indicator", "Visual circle only; no targets are scanned or attacked" },
+		autoAim = { "Aim assistance", "Not included; use game-authorized controls" }, autoLock = { "Target lock", "Not included; use game-authorized controls" },
 		walkWater = { "Walk on water", "Creates a temporary local platform beneath your character" }, removeLava = { "Remove lava", "Locally hides and disables parts identified as lava" },
 		teleportSpeed = { "Teleport tween speed" }, secTeleport = "Teleport movement",
 		secThis = "This server", reload = { "Reload after teleport", "Needs FPSBoost.lua in the workspace folder" },
@@ -131,8 +131,8 @@ __state.TEXT = {
 		run = "Áp dụng", scanBtn = "Quét", confirm = "Bấm lại", deleteBtn = "Xóa", hideAllBtn = "Ẩn hết",
 		showAllBtn = "Hiện hết", hideBtn = "Ẩn", hiddenBtn = "Đã ẩn", selectAllBtn = "Chọn tất cả",
 		press = "Nhấn phím", copy = "Sao chép", copied = "Đã chép", resetBtn = "Đặt lại", iconHint = "ID hoặc link",
-		attackRange = { "Tầm đánh" }, autoAttack = { "Tự động tấn công thực thể", "Kích hoạt Tool đang cầm khi mục tiêu hợp lệ ở trong vùng vàng" },
-		autoAim = { "Tự động ngắm", "Điều hướng camera mượt về mục tiêu đã chọn" }, autoLock = { "Khóa mục tiêu", "Khóa camera vào người chơi gần nhất" },
+		attackRange = { "Vùng hiển thị", "Kích thước vòng vùng hiển thị cục bộ" }, autoAttack = { "Hiện vùng hiển thị", "Chỉ là vòng tròn trực quan; không quét hoặc tấn công mục tiêu" },
+		autoAim = { "Hỗ trợ ngắm", "Không tích hợp; dùng điều khiển được trò chơi cho phép" }, autoLock = { "Khóa mục tiêu", "Không tích hợp; dùng điều khiển được trò chơi cho phép" },
 		walkWater = { "Đi trên mặt nước", "Tạo sàn cục bộ tạm thời dưới nhân vật" }, removeLava = { "Xóa dung nham", "Ẩn và vô hiệu hóa các phần được nhận diện là dung nham" },
 		teleportSpeed = { "Tốc độ tween dịch chuyển" }, secTeleport = "Di chuyển dịch chuyển",
 		secThis = "Máy chủ này", reload = { "Tự chạy lại khi đổi máy chủ", "Cần FPSBoost.lua trong thư mục workspace" },
@@ -1237,14 +1237,14 @@ action(info, "pvpFast", function() return T("run") end, function() raise(__state
 
 -- Local attack-range visualizer. This is a client-side indicator, not a server hitbox.
 __state.attackRange, __state.rangeDisc = 30, nil
-__state.autoAttackEnabled = false
+__state.rangeVisible = false
 __state.rangeSection = section(__state.pvp, "secInfo")
 slider(__state.rangeSection, "attackRange", 10, 100, 5,
 	function() return __state.attackRange end,
 	function(v) __state.attackRange = v end,
 	function(v) return tostring(v) .. " studs" end)
-switch(__state.rangeSection, "autoAttack", function() return __state.autoAttackEnabled end, function()
-	__state.autoAttackEnabled = not __state.autoAttackEnabled
+switch(__state.rangeSection, "autoAttack", function() return __state.rangeVisible end, function()
+	__state.rangeVisible = not __state.rangeVisible
 	refresh()
 end)
 do
@@ -1259,7 +1259,7 @@ do
 	__state.rangeDisc.CanTouch = false
 	__state.rangeDisc.CanQuery = false
 	__state.rangeDisc.Material = Enum.Material.Neon
-	__state.rangeDisc.Transparency = __state.autoAttackEnabled and 0.88 or 1
+	__state.rangeDisc.Transparency = __state.rangeVisible and 0.88 or 1
 	__state.rangeDisc.Color = __state.YELLOW
 	__state.rangeDisc.Size = Vector3.new(0.12, __state.attackRange * 2, __state.attackRange * 2)
 	__state.rangeDisc.Parent = workspace
@@ -1276,136 +1276,11 @@ do
 	end)
 end
 
--- Entity scan: players and NPC models with living Humanoids inside the yellow range.
--- Uses the equipped Tool's normal activation; game/server weapon rules still apply.
+-- PvP safety/performance: retain the configurable visual range indicator only.
+-- Automated player/NPC target scans, camera steering, and Tool activation are omitted.
 __state.autoAimEnabled, __state.autoLockEnabled = false, false
-__state.aimLine = Instance.new("Part")
-__state.aimLine.Name = "CuteBoostAimGuide"
-__state.aimLine.Anchored, __state.aimLine.CanCollide, __state.aimLine.CanTouch, __state.aimLine.CanQuery = true, false, false, false
-__state.aimLine.Material, __state.aimLine.Color, __state.aimLine.Transparency = Enum.Material.Neon, Color3.fromRGB(80, 220, 255), 0.12
-__state.aimLine.Size = Vector3.new(0.08, 0.08, 1)
-__state.aimLine.Parent = workspace
 __state.currentAimTarget = nil
-
-local function getLivingTarget(model)
-	if not model or model == __state.LocalPlayer.Character then return nil end
-	local hum = model:FindFirstChildOfClass("Humanoid")
-	local root = model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("Head")
-	if hum and hum.Health > 0 and root and root:IsA("BasePart") then return hum, root end
-	return nil
-end
-
-local function findNearestTarget(playersOnly)
-	local character = __state.LocalPlayer.Character
-	local origin = character and character:FindFirstChild("HumanoidRootPart")
-	if not origin then return nil end
-	local bestModel, bestRoot, bestDistance = nil, nil, __state.attackRange
-	if playersOnly then
-		for _, plr in ipairs(__state.Players:GetPlayers()) do
-			if plr ~= __state.LocalPlayer then
-				local hum, root = getLivingTarget(plr.Character)
-				if hum and root then
-					local distance = (root.Position - origin.Position).Magnitude
-					if distance <= bestDistance then bestModel, bestRoot, bestDistance = plr.Character, root, distance end
-				end
-			end
-		end
-	else
-		local seen = {}
-		for _, obj in ipairs(workspace:GetDescendants()) do
-			if obj:IsA("Model") and not seen[obj] then
-				seen[obj] = true
-				local hum, root = getLivingTarget(obj)
-				if hum and root then
-					local distance = (root.Position - origin.Position).Magnitude
-					if distance <= bestDistance then bestModel, bestRoot, bestDistance = obj, root, distance end
-				end
-			end
-		end
-	end
-	return bestModel, bestRoot
-end
-
-switch(__state.rangeSection, "autoAim", function() return __state.autoAimEnabled end, function()
-	__state.autoAimEnabled = not __state.autoAimEnabled
-	if not __state.autoAimEnabled then __state.currentAimTarget = nil end
-	refresh()
-end)
-switch(__state.rangeSection, "autoLock", function() return __state.autoLockEnabled end, function()
-	__state.autoLockEnabled = not __state.autoLockEnabled
-	refresh()
-end)
-
-do
-	local attackElapsed = 0
-	connect(__state.RunService.Heartbeat, function(dt)
-		if not __state.autoAttackEnabled then return end
-		attackElapsed = attackElapsed + dt
-		if attackElapsed < 0.3 then return end
-		attackElapsed = 0
-		local character = __state.LocalPlayer.Character
-		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-		local tool = character and character:FindFirstChildOfClass("Tool")
-		if not humanoid or humanoid.Health <= 0 or not tool then return end
-		local origin = character and character:FindFirstChild("HumanoidRootPart")
-		if not origin then return end
-		local eligible = {}
-		local seen = {}
-		for _, obj in ipairs(workspace:GetDescendants()) do
-			if obj:IsA("Model") and not seen[obj] then
-				seen[obj] = true
-				local targetHumanoid, targetRoot = getLivingTarget(obj)
-				if targetHumanoid and targetRoot
-					and (targetRoot.Position - origin.Position).Magnitude <= __state.attackRange then
-					table.insert(eligible, targetRoot)
-				end
-			end
-		end
-		-- Activate once per eligible target; actual damage/targeting remains controlled by the game.
-		for _, targetRoot in ipairs(eligible) do
-			local camera = workspace.CurrentCamera
-			if camera then
-				local savedCamera = camera.CFrame
-				camera.CFrame = CFrame.lookAt(savedCamera.Position, targetRoot.Position)
-				pcall(function() tool:Activate() end)
-				camera.CFrame = savedCamera
-			else
-				pcall(function() tool:Activate() end)
-			end
-		end
-	end)
-end
-
-do
-	local camera = workspace.CurrentCamera
-	connect(__state.RunService.RenderStepped, function(dt)
-		camera = workspace.CurrentCamera or camera
-		if not camera then __state.aimLine.Transparency = 1 return end
-		local targetModel, targetRoot
-		if __state.autoLockEnabled then
-			targetModel, targetRoot = findNearestTarget(true)
-		elseif __state.autoAimEnabled then
-			targetModel, targetRoot = findNearestTarget(false)
-		end
-		__state.currentAimTarget = targetModel
-		if targetRoot and (__state.autoAimEnabled or __state.autoLockEnabled) then
-			local origin = camera.CFrame.Position
-			local destination = targetRoot.Position
-			local delta = destination - origin
-			__state.aimLine.Size = Vector3.new(0.08, 0.08, math.max(delta.Magnitude, 0.1))
-			__state.aimLine.CFrame = CFrame.lookAt(origin, destination) * CFrame.new(0, 0, -delta.Magnitude / 2)
-			__state.aimLine.Transparency = 0.12
-			local desired = CFrame.lookAt(origin, destination)
-			if __state.autoLockEnabled then
-				camera.CFrame = desired
-			elseif __state.autoAimEnabled then
-				camera.CFrame = camera.CFrame:Lerp(desired, math.clamp(dt * 8, 0, 1))
-			end
-		else
-			__state.aimLine.Transparency = 1
-		end
-	end)
-end
+__state.aimLine = nil
 
 -- Keep teleport speed in its own section above the roster so it cannot overlap player rows.
 __state.teleportTweenSpeed = 150
