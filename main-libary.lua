@@ -2109,3 +2109,91 @@ revealKey.Activated:Connect(function()
 	keyInput.TextTransparency = keyVisible and 0 or 1
 	revealKey.Text = keyVisible and "HIDE" or "SHOW"
 end)
+
+-- Explicit key validation action. This is a local UI gate, not server authentication.
+local keyStatus = Instance.new("TextLabel")
+keyStatus.BackgroundTransparency = 1
+keyStatus.Position = UDim2.fromOffset(22, 145)
+keyStatus.Size = UDim2.new(1, -44, 0, 22)
+keyStatus.Font = Enum.Font.GothamMedium
+keyStatus.Text = "STATUS  /  WAITING FOR KEY"
+keyStatus.TextColor3 = Color3.fromRGB(145, 165, 184)
+keyStatus.TextSize = 10
+keyStatus.TextXAlignment = Enum.TextXAlignment.Left
+keyStatus.Parent = panel
+
+local checkButton = Instance.new("TextButton")
+checkButton.Position = UDim2.fromOffset(22, 178)
+checkButton.Size = UDim2.new(1, -44, 0, 42)
+checkButton.BackgroundColor3 = Color3.fromRGB(0, 190, 215)
+checkButton.BorderSizePixel = 0
+checkButton.AutoButtonColor = false
+checkButton.Font = Enum.Font.GothamBold
+checkButton.Text = "CHECK KEY"
+checkButton.TextColor3 = Color3.fromRGB(4, 16, 23)
+checkButton.TextSize = 13
+checkButton.Parent = panel
+Instance.new("UICorner", checkButton).CornerRadius = UDim.new(0, 10)
+local buttonStroke = Instance.new("UIStroke")
+buttonStroke.Color = Color3.fromRGB(95, 245, 255)
+buttonStroke.Transparency = 0.35
+buttonStroke.Thickness = 1
+buttonStroke.Parent = checkButton
+
+local gateFooter = Instance.new("TextLabel")
+gateFooter.BackgroundTransparency = 1
+gateFooter.Position = UDim2.fromOffset(22, 229)
+gateFooter.Size = UDim2.new(1, -44, 0, 16)
+gateFooter.Font = Enum.Font.Gotham
+gateFooter.Text = "FPS BOOST  •  CLIENT ACCESS"
+gateFooter.TextColor3 = Color3.fromRGB(92, 115, 135)
+gateFooter.TextSize = 9
+gateFooter.TextXAlignment = Enum.TextXAlignment.Center
+gateFooter.Parent = panel
+
+local checking = false
+local function checkAccessKey()
+	if checking then return end
+	local entered = tostring(keyInput.Text or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	if entered == "" then
+		keyStatus.Text = "STATUS  /  ENTER YOUR KEY FIRST"
+		keyStatus.TextColor3 = Color3.fromRGB(255, 190, 90)
+		keyInput:CaptureFocus()
+		return
+	end
+
+	checking = true
+	checkButton.Text = "CHECKING..."
+	checkButton.BackgroundColor3 = Color3.fromRGB(47, 117, 132)
+	keyStatus.Text = "STATUS  /  VERIFYING"
+	keyStatus.TextColor3 = Color3.fromRGB(0, 220, 245)
+
+	if entered ~= ACCESS_KEY then
+		keyStatus.Text = "STATUS  /  INVALID KEY — TRY AGAIN"
+		keyStatus.TextColor3 = Color3.fromRGB(255, 105, 115)
+		checkButton.Text = "CHECK KEY"
+		checkButton.BackgroundColor3 = Color3.fromRGB(0, 190, 215)
+		keyInput.Text = ""
+		keyInput:CaptureFocus()
+		checking = false
+		return
+	end
+
+	keyStatus.Text = "STATUS  /  ACCESS GRANTED"
+	keyStatus.TextColor3 = Color3.fromRGB(95, 235, 160)
+	checkButton.Text = "ACCESS GRANTED"
+	checkButton.BackgroundColor3 = Color3.fromRGB(55, 190, 125)
+	keyInput.TextEditable = false
+
+	local fadeInfo = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	gateTweenService:Create(panel, fadeInfo, { BackgroundTransparency = 1 }):Play()
+	gateTweenService:Create(backdrop, fadeInfo, { BackgroundTransparency = 1 }):Play()
+	task.wait(0.22)
+	if gateGui and gateGui.Parent then gateGui:Destroy() end
+	runMain()
+end
+
+checkButton.Activated:Connect(checkAccessKey)
+keyInput.FocusLost:Connect(function(enterPressed)
+	if enterPressed then checkAccessKey() end
+end)
