@@ -74,9 +74,9 @@ __state.TEXT = {
 		run = "Apply", scanBtn = "Scan", confirm = "Tap again", deleteBtn = "Delete", hideAllBtn = "Hide all",
 		showAllBtn = "Show all", hideBtn = "Hide", hiddenBtn = "Hidden", selectAllBtn = "Select all",
 		press = "Press a key", copy = "Copy", copied = "Copied", resetBtn = "Reset", iconHint = "Icon id or link",
-		attackRange = { "Visual range", "Size of the local range indicator" }, autoAttack = { "Show range indicator", "Visual circle only; no targets are scanned or attacked" },
+		attackRange = { "Visual range", "Size of the local range indicator" }, autoAttack = { "Show range circle", "Visual indicator only; no targets are scanned or attacked" },
 		autoAim = { "Aim assistance", "Not included; use game-authorized controls" }, autoLock = { "Target lock", "Not included; use game-authorized controls" },
-		walkWater = { "Walk on water", "Creates a temporary local platform beneath your character" }, removeLava = { "Remove lava", "Locally hides and disables parts identified as lava" },
+		walkWater = { "Auto walk on water", "Automatically creates a local platform only when water is detected below you" }, removeLava = { "Remove lava", "Locally hides and disables parts identified as lava" },
 		teleportSpeed = { "Teleport tween speed" }, secTeleport = "Teleport movement",
 		secThis = "This server", reload = { "Reload after teleport", "Needs FPSBoost.lua in the workspace folder" },
 		noFile = "Save this script as FPSBoost.lua in the workspace folder", tween = { "Menu animation speed" }, secList = "Players here", follow = { "Follow the mouse", "Off keeps it at screen center" },
@@ -131,9 +131,9 @@ __state.TEXT = {
 		run = "Áp dụng", scanBtn = "Quét", confirm = "Bấm lại", deleteBtn = "Xóa", hideAllBtn = "Ẩn hết",
 		showAllBtn = "Hiện hết", hideBtn = "Ẩn", hiddenBtn = "Đã ẩn", selectAllBtn = "Chọn tất cả",
 		press = "Nhấn phím", copy = "Sao chép", copied = "Đã chép", resetBtn = "Đặt lại", iconHint = "ID hoặc link",
-		attackRange = { "Vùng hiển thị", "Kích thước vòng vùng hiển thị cục bộ" }, autoAttack = { "Hiện vùng hiển thị", "Chỉ là vòng tròn trực quan; không quét hoặc tấn công mục tiêu" },
+		attackRange = { "Vùng hiển thị", "Kích thước vòng vùng hiển thị cục bộ" }, autoAttack = { "Hiện vòng phạm vi", "Chỉ báo trực quan; không quét hoặc tấn công mục tiêu" },
 		autoAim = { "Hỗ trợ ngắm", "Không tích hợp; dùng điều khiển được trò chơi cho phép" }, autoLock = { "Khóa mục tiêu", "Không tích hợp; dùng điều khiển được trò chơi cho phép" },
-		walkWater = { "Đi trên mặt nước", "Tạo sàn cục bộ tạm thời dưới nhân vật" }, removeLava = { "Xóa dung nham", "Ẩn và vô hiệu hóa các phần được nhận diện là dung nham" },
+		walkWater = { "Tự đi trên mặt nước", "Tự tạo sàn cục bộ khi phát hiện nước bên dưới" }, removeLava = { "Xóa dung nham", "Ẩn và vô hiệu hóa các phần được nhận diện là dung nham" },
 		teleportSpeed = { "Tốc độ tween dịch chuyển" }, secTeleport = "Di chuyển dịch chuyển",
 		secThis = "Máy chủ này", reload = { "Tự chạy lại khi đổi máy chủ", "Cần FPSBoost.lua trong thư mục workspace" },
 		noFile = "Lưu script tên FPSBoost.lua vào thư mục workspace", tween = { "Tốc độ hiệu ứng menu" }, secList = "Người chơi ở đây", follow = { "Theo chuột", "Tắt thì nằm giữa màn hình" },
@@ -867,7 +867,7 @@ local function action(sec, key, text, onClick)
 	local holder = titled(sec, key, 150)
 	local control = button(holder, __state.ROW - 146, 10, 132, 32, 9)
 	painter(function()
-		control.Text = text()
+		control.Text = tostring(text()) .. "   >"
 		paint(control)
 	end)
 	connect(control.Activated, onClick)
@@ -1396,7 +1396,7 @@ switch(__state.move, "noclip", function() return __state.misc.noclip end, functi
 	refresh()
 end)
 
-__state.waterWalkEnabled, __state.removeLavaEnabled = false, false
+__state.waterWalkEnabled, __state.removeLavaEnabled = true, false
 __state.waterPlatform, __state.lavaOriginal = nil, {}
 __state.worldSection = section(__state.player, "secWorld")
 switch(__state.worldSection, "walkWater", function() return __state.waterWalkEnabled end, function()
@@ -1425,20 +1425,32 @@ local function updateWorldHelpers(dt)
 	local character = __state.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if __state.waterWalkEnabled and root then
-		if not __state.waterPlatform or not __state.waterPlatform.Parent then
-			__state.waterPlatform = Instance.new("Part")
-			__state.waterPlatform.Name = "CuteBoostWaterWalk"
-			__state.waterPlatform.Anchored = true
-			__state.waterPlatform.Size = Vector3.new(12, 0.5, 12)
-			__state.waterPlatform.Transparency = 0.35
-			__state.waterPlatform.Material = Enum.Material.ForceField
-			__state.waterPlatform.Color = Color3.fromRGB(80, 190, 255)
-			__state.waterPlatform.CanCollide = true
-			__state.waterPlatform.CanTouch = false
-			__state.waterPlatform.CanQuery = false
-			__state.waterPlatform.Parent = workspace
+		-- Detect actual water beneath the character; do not follow root height.
+		local rayParams = RaycastParams.new()
+		rayParams.FilterType = Enum.RaycastFilterType.Exclude
+		rayParams.FilterDescendantsInstances = { character, __state.waterPlatform }
+		rayParams.IgnoreWater = false
+		local waterHit = workspace:Raycast(root.Position + Vector3.new(0, 3, 0), Vector3.new(0, -14, 0), rayParams)
+		if waterHit and waterHit.Material == Enum.Material.Water then
+			if not __state.waterPlatform or not __state.waterPlatform.Parent then
+				__state.waterPlatform = Instance.new("Part")
+				__state.waterPlatform.Name = "CuteBoostWaterWalk"
+				__state.waterPlatform.Anchored = true
+				__state.waterPlatform.Size = Vector3.new(12, 0.5, 12)
+				__state.waterPlatform.Transparency = 0.35
+				__state.waterPlatform.Material = Enum.Material.ForceField
+				__state.waterPlatform.Color = Color3.fromRGB(80, 190, 255)
+				__state.waterPlatform.CanCollide = true
+				__state.waterPlatform.CanTouch = false
+				__state.waterPlatform.CanQuery = false
+				__state.waterPlatform.Parent = workspace
+			end
+			-- Top face sits just above the detected water surface.
+			__state.waterPlatform.CFrame = CFrame.new(root.Position.X, waterHit.Position.Y - 0.18, root.Position.Z)
+		elseif __state.waterPlatform then
+			__state.waterPlatform:Destroy()
+			__state.waterPlatform = nil
 		end
-		__state.waterPlatform.CFrame = CFrame.new(root.Position.X, root.Position.Y - 4, root.Position.Z)
 	elseif __state.waterPlatform then
 		__state.waterPlatform:Destroy()
 		__state.waterPlatform = nil
